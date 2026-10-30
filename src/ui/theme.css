@@ -1,0 +1,36 @@
+:root {
+  --color-bg: #fffaf0;
+  --color-surface: #ffffff;
+  --color-text: #2b2d42;
+  --color-muted: #6c757d;
+  --color-primary: #ff6b35;
+  --color-secondary: #3a86ff;
+  --color-success: #2a9d8f;
+  --color-error: #d62828;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-5: 32px;
+  --space-6: 48px;
+
+  --radius: 12px;
+  --font-family: 'Comic Neue', 'Comic Sans MS', cursive;
+
+  color-scheme: light;
+  font-family: var(--font-family);
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+}

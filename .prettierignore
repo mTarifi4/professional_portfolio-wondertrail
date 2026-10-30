@@ -1,0 +1,6 @@
+dist
+coverage
+package-lock.json
+
+# Starter-kit docs are hand-formatted; keep them out of `npm run format`.
+*.md

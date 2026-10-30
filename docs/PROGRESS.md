@@ -1,0 +1,35 @@
+# Progress
+
+Update this file in every PR: set the status, link the PR, add notes on anything that deviates from DESIGN.md.
+
+Status values: `Not started` · `In progress` · `In review` · `Done`
+
+| Module | Name | Prompt | Status | PR | Notes |
+| --- | --- | --- | --- | --- | --- |
+| M14 | Deployment | 00-setup | In progress | | repo, CI and amplify.yml done; Amplify console steps pending |
+| M1 | Story schema | 01-domain | Not started | | |
+| M2 | Personalization | 01-domain | Not started | | |
+| M3 | Profile (domain part) | 01-domain | Not started | | |
+| M13 | Asset script + placeholders | 02-content-pipeline | Not started | | |
+| M4 | Content loader | 02-content-pipeline | Not started | | |
+| M12 | Content tests | 02-content-pipeline | Not started | | |
+| M8 | Panel renderer | 03-panel-renderer | Not started | | |
+| M11 | Debug mode | 03-panel-renderer | Not started | | |
+| M9 | Book reader | 04-book-reader | Not started | | Page-flip decision recorded here |
+| M3 | Profile (UI part) | 05-app-shell | Not started | | |
+| M5 | App shell | 05-app-shell | Not started | | |
+| M6 | Welcome screen | 05-app-shell | Not started | | |
+| M7 | Bookshelf | 05-app-shell | Not started | | |
+| M10 | Quiz and results | 06-quiz-results | Not started | | |
+| M15 | Story content: ages 6–8 | 07-real-story | Not started | | Needs final art |
+| M15 | Story content: ages 9–12 | 07-real-story | Not started | | Needs final art |
+| — | Demo hardening | 08-demo-hardening | Not started | | |
+
+## Decisions log
+
+| Date | Decision | Why |
+| --- | --- | --- |
+| 2026-10-30 | React 18.3.1 with react-router 7.18 | react-router 8 needs React ≥ 19.2.7; React stays pinned until prompt 04's page-flip spike |
+| 2026-10-30 | TypeScript 6.0, not 7.0 | typescript-eslint 8 supports TypeScript < 6.1 only |
+| 2026-10-30 | ESLint set up by hand; Vite template's oxlint removed | create-vite 9 ships oxlint, but DESIGN.md specifies ESLint + Prettier |
+| 2026-10-30 | `@testing-library/dom` added as a dev dependency | Required peer of `@testing-library/react` 16 |

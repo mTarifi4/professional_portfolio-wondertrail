@@ -1,0 +1,13 @@
+.app {
+  display: grid;
+  place-items: center;
+  min-height: 100svh;
+  padding: var(--space-4);
+}
+
+.title {
+  margin: 0;
+  font-size: 3rem;
+  font-weight: 700;
+  color: var(--color-primary);
+}
