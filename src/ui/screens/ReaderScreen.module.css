@@ -1,0 +1,30 @@
+.screen {
+  display: flex;
+  flex-direction: column;
+  height: 100svh;
+}
+
+/* Back button and title share one row; the empty third column keeps the title centred. */
+.header {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: var(--space-2) var(--space-4) 0;
+}
+
+.back {
+  composes: secondary from '../buttons.module.css';
+  justify-self: start;
+  font-size: 1.125rem;
+}
+
+.title {
+  margin: 0;
+  font-size: 1.75rem;
+  color: var(--color-primary);
+}
+
+.bookArea {
+  flex: 1;
+  min-height: 0;
+}
