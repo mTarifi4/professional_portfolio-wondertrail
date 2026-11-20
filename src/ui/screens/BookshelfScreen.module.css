@@ -1,0 +1,40 @@
+.screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100svh;
+  padding: var(--space-5);
+}
+
+.greeting {
+  margin: 0;
+  font-size: 3.5rem;
+  color: var(--color-primary);
+  text-shadow: 3px 3px 0 var(--color-highlight);
+}
+
+.prompt {
+  margin: var(--space-2) 0 var(--space-6);
+  font-size: 1.5rem;
+}
+
+/* Covers are 1:2, so their width follows from the height left after the heading and footer. */
+.shelf {
+  display: flex;
+  flex: 1;
+  gap: var(--space-6);
+  align-items: flex-start;
+  justify-content: center;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.slot {
+  width: clamp(180px, (100svh - 420px) / 2, 280px);
+}
+
+.startOver {
+  composes: link from '../buttons.module.css';
+  margin-top: var(--space-4);
+}
