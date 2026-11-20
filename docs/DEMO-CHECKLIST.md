@@ -10,8 +10,8 @@ from.
 | Desktop or laptop | Chrome | Full flow works; this is the primary demo setup | [ ] |
 | Mac | Safari | Full flow works; page turns are smooth | [ ] |
 | iPad, landscape | Safari | Full flow works; swipe turns pages (not yet tested on a real device) | [ ] |
-| iPad, portrait | Safari | "Please turn your tablet sideways" | [ ] |
-| Any phone | Any | "WonderTrail works best on a tablet or computer" | [ ] |
+| iPad, portrait | Safari | "Please turn your tablet sideways" warning, then the app | [ ] |
+| Any phone | Any | "WonderTrail works best on a tablet or computer" warning fades after 4 s; the app stacks into one column | [ ] |
 
 ## 2. Password
 

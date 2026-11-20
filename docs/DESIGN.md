@@ -12,11 +12,13 @@ with the child's name, then a short quiz. There is no backend, database, login o
 - Speech-bubble text is rendered on top of the art, either inside an empty drawn bubble or on a white patch
   that hides dialogue printed in the art. `{{name}}` is replaced with the child's name.
 - Separate quiz screen: 3 multiple-choice questions, one attempt each, explanation shown, then a score.
-- Desktop and tablet in landscape. Phones get a "use a larger screen" message; portrait tablets get "rotate to landscape".
+- Designed for desktop and tablet in landscape. Phones and portrait tablets see a short warning ("works best on a
+  tablet or computer" / "turn your tablet sideways") that fades after 4 seconds or on "Continue anyway"; the app
+  underneath stacks into one column on narrow screens.
 - Shared as a password-protected link.
 
 **Does not:** live AI, narration, accounts, saved progress, analytics, interests, branching, multiple languages,
-portrait or phone layout.
+a layout designed for phones or portrait (narrow screens only get a stacked fallback).
 
 **Fixed assumptions**
 
@@ -154,7 +156,7 @@ Once M1 and a story file are merged, every other piece can be built against them
 | M2 | Personalization | `src/domain/personalize.ts` | `personalize(story, child): Story`, pure, replaces `{{name}}` in bubbles, prompts, options, explanations. Exports `NAME_TOKEN`, `WORST_CASE_NAME` | M1 |
 | M3 | Profile | `src/domain/profile.ts`, `src/ui/profile/ProfileProvider.tsx`, `useProfile.ts` | `ChildProfileSchema`; `validateName(raw)` and `validateAge(raw)` return `{ ok: true, value } \| { ok: false, error }`; `useProfile() → { profile, setProfile, clear }` backed by `sessionStorage`; `useRequiredProfile() → ChildProfile` for screens behind `RequireProfile` | — |
 | M4 | Content loader | `src/content/index.ts` | `stories: Story[]` (sorted by `ageRange.min`), `getStory(id): Story \| undefined`; parses each JSON with `StorySchema` | M1 |
-| M5 | App shell | `src/ui/App.tsx`, `AppRoutes.tsx`, `RequireProfile.tsx`, `ScreenSizeGate.tsx` | Routes from section 3; redirect to `/` without profile; phone / portrait message | M3 |
+| M5 | App shell | `src/ui/App.tsx`, `AppRoutes.tsx`, `RequireProfile.tsx`, `ScreenSizeGate.tsx` | Routes from section 3; redirect to `/` without profile; phone / portrait warning that fades over the app | M3 |
 | M6 | Welcome screen | `src/ui/screens/WelcomeScreen.tsx`, `src/content/avatars.ts` | Hero picker, name, age → `setProfile` → navigate `/shelf` | M3, M5 |
 | M7 | Bookshelf | `src/ui/screens/BookshelfScreen.tsx`, `BookCover.tsx`, `CoverArt.tsx` | Lists `stories`; highlights the `ageRange` match; links to `/read/:id` | M3, M4 |
 | M8 | Page renderer | `PageView.tsx`, `BubbleText.tsx`, `useFitText.ts` | `<PageView page={Page \| null} debug?={boolean} />`: page art + positioned, auto-fitting text styled by bubble mode | M1 |
@@ -303,5 +305,5 @@ AWS Amplify Hosting builds and serves the site on every push to `main`, behind a
 | Wrong bubble coordinates | Fix in JSON via debug mode, redeploy | M11, M15 |
 | Art arrives late | `npm run placeholders` draws grey stand-in pages from a `placeholder-*.json` story | M13, M15 |
 | New art has a different page size | No code change: the book takes the page shape from the art; percent coordinates are size-independent | M8, M9 |
-| Investor opens on a phone | "Use a tablet or computer" screen | M5 |
+| Investor opens on a phone | Brief "works best on a tablet or computer" warning, then a one-column layout | M5 |
 | Slow Wi-Fi during demo | WebP, preload next spread, loading state on cover | M9, M13 |
