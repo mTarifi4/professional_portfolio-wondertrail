@@ -22,16 +22,16 @@ async function answerWith(optionIndex: (correctIndex: number) => number) {
   for (const question of questions) {
     const options = screen.getAllByRole('listitem').map((item) => item.querySelector('button')!);
     await userEvent.click(options[optionIndex(question.correctIndex)]!);
-    await userEvent.click(screen.getByRole('button', { name: /Next question|See my score/ }));
+    await userEvent.click(screen.getByRole('button', { name: /Next question|See my results/ }));
   }
 }
 
 describe('QuizScreen', () => {
   it('shows the first question with progress', () => {
     renderAt(`/quiz/${story.id}`, routes, { profile });
-    expect(screen.getByText(`Question 1 of ${questions.length}`)).toBeInTheDocument();
-    expect(document.title).toBe(`${story.title} quiz · WonderTrail`);
-    expect(screen.getByRole('heading', { level: 2 })).toHaveTextContent(
+    expect(screen.getByText(/Question 1/)).toHaveTextContent(`Question 1 of ${questions.length}`);
+    expect(document.title).toBe('Story quiz · WonderTrail');
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
       questions[0]!.prompt.replaceAll('{{name}}', 'Ava'),
     );
   });
@@ -45,7 +45,7 @@ describe('QuizScreen', () => {
     renderAt(`/quiz/${story.id}`, routes, { profile });
     await userEvent.click(screen.getAllByRole('listitem')[0]!.querySelector('button')!);
     await userEvent.click(screen.getByRole('button', { name: 'Next question' }));
-    expect(screen.getByText(`Question 2 of ${questions.length}`)).toBeInTheDocument();
+    expect(screen.getByText(/Question 2/)).toHaveTextContent(`Question 2 of ${questions.length}`);
   });
 
   it('goes to results with a perfect score after three right answers', async () => {

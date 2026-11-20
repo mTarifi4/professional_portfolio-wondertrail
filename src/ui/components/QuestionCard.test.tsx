@@ -18,14 +18,23 @@ function renderCard(onNext = vi.fn()) {
   return onNext;
 }
 
-const option = (name: string) => screen.getByRole('button', { name: new RegExp(`^${name}`) });
+const option = (name: string) => screen.getByRole('button', { name: new RegExp(name) });
+const next = () => screen.getByRole('button', { name: 'Next question' });
 
 describe('QuestionCard', () => {
-  it('shows the prompt and every option, with no feedback yet', () => {
+  it('shows the skill, the prompt and every option, with no feedback yet', () => {
     renderCard();
-    expect(screen.getByRole('heading', { name: 'What did Ava find?' })).toBeInTheDocument();
+    expect(screen.getByText('New words')).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { level: 1, name: 'What did Ava find?' }),
+    ).toBeInTheDocument();
     expect(screen.getAllByRole('listitem')).toHaveLength(3);
     expect(screen.queryByRole('status')).not.toBeInTheDocument();
+  });
+
+  it('keeps the continue button disabled until an answer is chosen', () => {
+    renderCard();
+    expect(next()).toBeDisabled();
   });
 
   it('locks every option after one tap', async () => {
@@ -39,24 +48,24 @@ describe('QuestionCard', () => {
   it('confirms a correct answer in words, not just colour', async () => {
     renderCard();
     await userEvent.click(option('A seed'));
-    expect(screen.getByRole('status')).toHaveTextContent('✓ Correct!');
+    expect(screen.getByRole('status')).toHaveTextContent('That’s right!');
     expect(screen.getByText('Ava found a seed on page 2.')).toBeInTheDocument();
   });
 
-  it('marks a wrong answer and still reveals the right one', async () => {
+  it('marks a wrong answer and names the right one', async () => {
     renderCard();
     await userEvent.click(option('A shell'));
-    expect(screen.getByRole('status')).toHaveTextContent('✗ Not quite. The answer is “A seed”.');
-    expect(option('A shell').className).toMatch(/chosen-wrong/);
+    expect(screen.getByRole('status')).toHaveTextContent(
+      'Not quite — here’s the answer.Correct answer: A seed',
+    );
+    expect(option('A shell').className).toMatch(/wrong/);
     expect(option('A seed').className).toMatch(/correct/);
-    expect(option('A seed')).toHaveTextContent('✓');
   });
 
-  it('moves focus to Next and reports the chosen answer', async () => {
+  it('moves focus to the continue button and reports the chosen answer', async () => {
     const onNext = renderCard();
     await userEvent.click(option('A rock'));
-    const next = screen.getByRole('button', { name: 'Next question' });
-    expect(next).toHaveFocus();
+    expect(next()).toHaveFocus();
 
     await userEvent.keyboard('{Enter}');
     expect(onNext).toHaveBeenCalledWith(1);
