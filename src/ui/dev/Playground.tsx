@@ -1,3 +1,4 @@
+import { BookPlayground } from './BookPlayground';
 import { PanelPlayground } from './PanelPlayground';
 
 interface PlaygroundProps {
@@ -9,7 +10,9 @@ export function Playground({ kind }: PlaygroundProps) {
   switch (kind) {
     case 'panels':
       return <PanelPlayground />;
+    case 'book':
+      return <BookPlayground />;
     default:
-      return <p>Unknown playground “{kind}”. Try ?playground=panels.</p>;
+      return <p>Unknown playground “{kind}”. Try ?playground=panels or ?playground=book.</p>;
   }
 }

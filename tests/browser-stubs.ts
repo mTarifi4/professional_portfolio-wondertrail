@@ -24,6 +24,13 @@ if (typeof window !== 'undefined') {
   }
   window.AnimationEvent ??= StubAnimationEvent;
 
+  // jsdom never fetches images, so report every image as decoded straight away.
+  if (!('decode' in HTMLImageElement.prototype)) {
+    Object.defineProperty(HTMLImageElement.prototype, 'decode', {
+      value: () => Promise.resolve(),
+    });
+  }
+
   if (!('fonts' in document)) {
     Object.defineProperty(document, 'fonts', { value: { ready: Promise.resolve() } });
   }
