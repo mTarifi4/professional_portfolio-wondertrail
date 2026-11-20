@@ -196,11 +196,13 @@ each panel image. M8 and M9 are the riskiest pieces.
 - Text is centred horizontally and vertically. Boxes are the inner writable area of each drawn bubble.
 
 **Page flip (M9)**
-- First choice: `react-pageflip`. It is not actively maintained, so it is spiked on iPad Safari before
-  anything is built on it.
-- Fallback: our own CSS 3D `rotateY` flip, about 100 lines.
-- Input: arrow keys, swipe, click on the side margins.
-- The decision is recorded in docs/PROGRESS.md.
+- Our own CSS 3D `rotateY` flip (decided in prompt 04; see docs/PROGRESS.md). `react-pageflip` was dropped:
+  its last release was in 2022 and it depends on `page-flip@latest`, unpinned.
+- One leaf, hinged at the spine, turns over the right half. Turning forward rotates it 0° → −180°, turning
+  back −180° → 0°. The closed book is the same model with the cover on the right and the spread shifted
+  left by a quarter, so opening the cover uses the same turn.
+- Input: arrow keys, swipe, and the previous/next buttons in the side margins. Input is ignored mid-turn.
+  `prefers-reduced-motion` makes the turn instant.
 
 **Loading**
 - Panels are WebP. The next spread's 4 images are preloaded, so a flip never shows a blank page.
@@ -221,10 +223,10 @@ easy to test and could later move to a server.
 | Concern | Choice |
 | --- | --- |
 | Build | Vite + TypeScript |
-| UI | React 18.3 (pinned until the page-flip decision; may move to 19 after) |
+| UI | React 18.3 (no longer pinned by the page flip; may move to 19) |
 | Routing | React Router (latest, declarative mode with `BrowserRouter`) |
 | Validation | zod |
-| Page flip | `react-pageflip`, or own CSS 3D fallback |
+| Page flip | Own CSS 3D `rotateY` flip (no library) |
 | Styling | CSS Modules + `src/ui/theme.css` |
 | Font | `@fontsource/comic-neue` |
 | Tests | Vitest + React Testing Library + jsdom |
@@ -290,7 +292,7 @@ AWS Amplify Hosting builds and serves the site on every push to `main`, behind a
 
 | Risk | Fallback | Module |
 | --- | --- | --- |
-| Page-flip library fails on React 18 or iPad Safari | CSS 3D flip | M9 |
+| Page flip misbehaves on a device | Own CSS 3D flip, so it can be fixed in place; `prefers-reduced-motion` turns it off | M9 |
 | Text overflows bubbles with long names | `maxChars` test, auto-shrink font, debug mode | M8, M11, M12 |
 | Wrong bubble coordinates | Fix in JSON via debug mode, redeploy | M11, M15 |
 | Art arrives late | Placeholder stories stay until real art lands | M13, M15 |

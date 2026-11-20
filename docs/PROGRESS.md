@@ -15,7 +15,7 @@ Status values: `Not started` · `In progress` · `In review` · `Done`
 | M12 | Content tests | 02-content-pipeline | In review | #2 | Rules live in `tests/contentRules.ts`; rule 8 also flags stray braces like `{{name}` |
 | M8 | Panel renderer | 03-panel-renderer | In review | #3 | Font 5.5→2.5cqw in 0.25 steps; checked in desktop Chrome only (iPad check skipped, PC-first demo) |
 | M11 | Debug mode | 03-panel-renderer | In review | #3 | |
-| M9 | Book reader | 04-book-reader | Not started | | Page-flip decision recorded here |
+| M9 | Book reader | 04-book-reader | In review | #4 | Own CSS 3D flip; ReaderScreen wiring comes in prompt 05 |
 | M3 | Profile (UI part) | 05-app-shell | Not started | | |
 | M5 | App shell | 05-app-shell | Not started | | |
 | M6 | Welcome screen | 05-app-shell | Not started | | |
@@ -34,3 +34,4 @@ Status values: `Not started` · `In progress` · `In review` · `Done`
 | 2026-10-30 | ESLint set up by hand; Vite template's oxlint removed | create-vite 9 ships oxlint, but DESIGN.md specifies ESLint + Prettier |
 | 2026-10-30 | `@testing-library/dom` added as a dev dependency | Required peer of `@testing-library/react` 16 |
 | 2026-11-19 | iPad checks skipped for prompts 03–04; demo targets desktop PC first | Owner's call; tablet layout rules stay in DESIGN.md but are untested on a device |
+| 2026-11-19 | Page flip: own CSS 3D `rotateY` turn; `react-pageflip` not installed | Last release 2022, depends on unpinned `page-flip@latest`; own flip has no dependency, full control of sizing, keys and a11y, and does not block a React 19 upgrade. Decided without the iPad spike (PC-first demo) |

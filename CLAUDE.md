@@ -56,7 +56,7 @@ Only some of these exist until their prompt has run. Never call a script that do
   `QuizResult` to results via router state. Nothing else is persisted.
 - URL flags: `?debug=1` outlines bubble boxes and uses `WORST_CASE_NAME`. `?playground=panels|book` renders M8/M9
   outside the app flow, in dev builds only; it must never ship in production.
-- React stays pinned to 18.3, and `react-pageflip` is not installed, until prompt 04's iPad spike decides.
+- The page flip is our own CSS 3D turn (prompt 04 decision); `react-pageflip` is not used. React is on 18.3.
 
 ## Code conventions
 - TypeScript `strict` and `noUncheckedIndexedAccess`. No `any`. No non-null `!` outside tests.
