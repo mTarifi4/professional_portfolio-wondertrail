@@ -1,5 +1,7 @@
 import type { Story } from '../../domain/story';
 import styles from './BookCover.module.css';
+import { CoverArt } from './CoverArt';
+import { Icon } from './Icon';
 
 interface BookCoverProps {
   story: Story;
@@ -7,27 +9,41 @@ interface BookCoverProps {
   onOpen: () => void;
 }
 
-/** A book on the shelf: its cover is the button that opens it. */
+/** A book on the shelf: its cover, what it is about, and the button that opens it. */
 export function BookCover({ story, highlighted, onOpen }: BookCoverProps) {
-  const { cover, title, ageRange } = story;
+  const { title, description, ageRange, pages, quiz } = story;
   return (
-    <button
-      type="button"
-      className={highlighted ? `${styles.book} ${styles.highlighted}` : styles.book}
-      onClick={onOpen}
-    >
-      {highlighted && <span className={styles.badge}>Just right for you</span>}
-      <img
-        className={styles.cover}
-        src={cover.src}
-        alt={cover.alt}
-        width={cover.width}
-        height={cover.height}
-      />
-      <span className={styles.title}>{title}</span>
-      <span className={styles.ages}>
-        Ages {ageRange.min}–{ageRange.max}
-      </span>
-    </button>
+    <article className={highlighted ? `${styles.card} ${styles.highlighted}` : styles.card}>
+      <div className={styles.cover}>
+        <CoverArt story={story}>
+          {highlighted && (
+            <span className={styles.ribbon}>
+              <Icon name="star" size={13} /> Just right for you
+            </span>
+          )}
+        </CoverArt>
+      </div>
+      <div className={styles.copy}>
+        <p className={styles.overline}>
+          <span>
+            Ages {ageRange.min}–{ageRange.max}
+          </span>
+          <span className={styles.length}>
+            {pages.length} pages · {quiz.questions.length} questions
+          </span>
+        </p>
+        <h2 className={styles.title}>{title}</h2>
+        <p className={styles.description}>{description}</p>
+        <button
+          type="button"
+          className={highlighted ? styles.openPrimary : styles.openSecondary}
+          onClick={onOpen}
+          aria-label={`Open ${title}`}
+        >
+          {highlighted ? 'Open your book' : 'Open this book'}
+          <Icon name="arrow-right" size={18} />
+        </button>
+      </div>
+    </article>
   );
 }

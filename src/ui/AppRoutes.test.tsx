@@ -36,7 +36,9 @@ describe('AppRoutes', () => {
 
   it('shows the bookshelf with a profile', () => {
     renderRoutesAt('/shelf', { name: 'Ava', age: 7, avatarId: 'red-panda' });
-    expect(screen.getByRole('heading', { name: 'Hi Ava!' })).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { level: 1, name: 'Pick your adventure, Ava.' }),
+    ).toBeInTheDocument();
   });
 
   it('sends an unknown route to the welcome screen', () => {

@@ -1,4 +1,7 @@
-/* Shared screen typography. Screens use it with `composes: display from '../screen.module.css'`. */
+/*
+ * Shared screen typography. Screens use it with `composes: display from '../screen.module.css'`.
+ * No margins here: composed rules can load after a screen's own, so each screen sets its spacing.
+ */
 .eyebrow {
   display: inline-flex;
   gap: 7px;
@@ -11,7 +14,6 @@
 }
 
 .display {
-  margin: 0;
   font-size: clamp(38px, 4.9vw, 62px);
   font-weight: 900;
   line-height: 1.03;
@@ -20,7 +22,6 @@
 }
 
 .lead {
-  margin: 0;
   font-size: 17px;
   font-weight: 600;
   line-height: 1.65;

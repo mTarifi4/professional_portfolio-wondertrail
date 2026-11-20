@@ -28,12 +28,13 @@
 
 .title {
   composes: display from '../screen.module.css';
+  margin: 0;
 }
 
 .lead {
   composes: lead from '../screen.module.css';
   max-width: 410px;
-  margin-top: 21px;
+  margin: 21px 0 0;
 }
 
 /* A hand-drawn feeling little book, purely decorative. */

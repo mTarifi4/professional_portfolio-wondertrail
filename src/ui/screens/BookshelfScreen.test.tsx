@@ -20,15 +20,17 @@ const routes = (
 const [youngerBook, olderBook] = stories;
 
 function highlightedBook() {
-  return screen.getByText('Just right for you').closest('button');
+  return screen.getByText('Just right for you').closest('article');
 }
 
 describe('BookshelfScreen', () => {
   it('greets the child by name and shows every book', () => {
     renderAt('/shelf', routes, { profile: { name: 'Ava', age: 7, avatarId: 'red-panda' } });
-    expect(screen.getByRole('heading', { name: 'Hi Ava!' })).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { level: 1, name: 'Pick your adventure, Ava.' }),
+    ).toBeInTheDocument();
     expect(screen.getAllByRole('listitem')).toHaveLength(2);
-    expect(document.title).toBe('Pick a book · WonderTrail');
+    expect(document.title).toBe('Your bookshelf · WonderTrail');
   });
 
   it('highlights the younger book for a 7-year-old', () => {
@@ -44,8 +46,15 @@ describe('BookshelfScreen', () => {
 
   it('opens any book, highlighted or not', async () => {
     renderAt('/shelf', routes, { profile: { name: 'Ava', age: 7, avatarId: 'red-panda' } });
-    await userEvent.click(screen.getByRole('button', { name: new RegExp(olderBook!.title) }));
+    await userEvent.click(screen.getByRole('button', { name: `Open ${olderBook!.title}` }));
     expect(screen.getByTestId('location')).toHaveTextContent(`/read/${olderBook!.id}`);
+  });
+
+  it('shows who is reading in the header', () => {
+    renderAt('/shelf', routes, { profile: { name: 'Ava', age: 7, avatarId: 'red-panda' } });
+    expect(screen.getByRole('button', { name: 'Not you? Start over' })).toHaveTextContent(
+      'Ava, age 7',
+    );
   });
 
   it('starts over by clearing the profile', async () => {
