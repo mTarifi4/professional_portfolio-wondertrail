@@ -1,0 +1,28 @@
+/* Shared screen typography. Screens use it with `composes: display from '../screen.module.css'`. */
+.eyebrow {
+  display: inline-flex;
+  gap: 7px;
+  align-items: center;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  color: var(--color-primary-dark);
+  text-transform: uppercase;
+}
+
+.display {
+  margin: 0;
+  font-size: clamp(38px, 4.9vw, 62px);
+  font-weight: 900;
+  line-height: 1.03;
+  letter-spacing: -2.4px;
+  color: var(--color-text);
+}
+
+.lead {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.65;
+  color: #777382;
+}

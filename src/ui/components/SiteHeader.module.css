@@ -1,0 +1,12 @@
+.header {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  width: var(--page-width);
+  height: 78px;
+  margin: 0 auto;
+  font-size: 13px;
+  font-weight: 700;
+  color: #888494;
+}
