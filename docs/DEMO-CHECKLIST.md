@@ -11,7 +11,7 @@ from.
 | Mac | Safari | Full flow works; page turns are smooth | [ ] |
 | iPad, landscape | Safari | Full flow works; swipe turns pages (not yet tested on a real device) | [ ] |
 | iPad, portrait | Safari | "Please turn your tablet sideways" | [ ] |
-| Any phone | Any | "StoryBook works best on a tablet or computer" | [ ] |
+| Any phone | Any | "WonderTrail works best on a tablet or computer" | [ ] |
 
 ## 2. Password
 
@@ -21,19 +21,21 @@ from.
 
 ## 3. Click-through script
 
-1. **Welcome:** press **Start** with nothing filled in. Two friendly errors appear.
-2. Type a name (try one with an accent, like `Zoë`), pick an age from 6 to 8, and press **Start**.
-3. **Bookshelf:** "Hi Zoë!". The 6–8 book has the "Just right for you" badge. Open it.
-4. **Reader:** the cover appears quickly. Press → (or the right button, or swipe) to open it.
-   - The name appears in the speech bubbles, and the text sits inside each bubble.
-   - Read to the end. The last button reads **Finish**.
-5. **Quiz:** answer one question wrong. The right answer is shown, with an explanation.
-   - Finish all 3 questions.
-6. **Results:** "Zoë, you got 2 of 3!" with skill badges.
-   - Press **Read the other book**, read it, and do its quiz.
-7. Press **Start over**. You are back on an empty welcome screen.
-8. Refresh the page on the shelf: you stay on the shelf. Paste `/shelf` into a new private window: you are sent to the welcome screen.
-9. Add `?debug=1` to a reader URL. Every bubble shows a red outline with the text inside it.
+1. **Welcome:** press **Find my books** with no name. A friendly error appears under the name field.
+2. Keep the Cookie Scout hero, type a name (try one with an accent, like `Zoë`), pick 8 years old, and press
+   **Find my books**.
+3. **Bookshelf:** "Pick your adventure, Zoë." Cookie Scout (6–8) has the "Just right for you" ribbon. Open it.
+4. **Reader:** the cover reads "Featuring Zoë". Press **Open the book** (or →, or swipe).
+   - Zoë's name appears in the speech bubbles, on white patches over the printed dialogue.
+   - Turn the pages to the end. The gold button reads **Finish**.
+5. **Quiz:** answer one question wrong. The feedback box names the correct answer and explains it.
+   - Finish all 3 questions and press **See my results**.
+6. **Results:** "Zoë, you got 2 of 3!" with the skills practiced.
+   - Press **Read the other book** (the Quantum Maze, with text inside empty bubbles), read it, and do its quiz.
+7. Press **Start over**. You are back on the welcome screen.
+8. Refresh the page on the shelf: you stay on the shelf. Paste `/shelf` into a new private window: you are sent
+   to the welcome screen.
+9. Add `?debug=1` to a reader URL. Every bubble shows a red outline and its id, with `WWWWWWWWWWWW` fitting inside.
 
 ## 4. Before the meeting
 
