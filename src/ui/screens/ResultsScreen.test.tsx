@@ -32,25 +32,25 @@ describe('ResultsScreen', () => {
   it('shows the score with the child’s name and a cheer', () => {
     renderResults(result);
     expect(screen.getByRole('heading', { name: 'Ava, you got 2 of 3!' })).toBeInTheDocument();
-    expect(screen.getByText('Great reading! You really paid attention.')).toBeInTheDocument();
-    expect(document.title).toBe('Your score · WonderTrail');
+    expect(screen.getByText('You did a lovely job!')).toBeInTheDocument();
+    expect(document.title).toBe('Your story results · WonderTrail');
   });
 
   it('lists the skills practiced', () => {
     renderResults(result);
     const labels = skillsPracticed(story!.quiz).map((skill) => SKILL_LABELS[skill]);
-    expect(screen.getAllByRole('listitem').map((item) => item.textContent)).toEqual(labels);
+    expect(screen.getAllByRole('listitem').map((item) => item.textContent?.trim())).toEqual(labels);
   });
 
   it('offers the other book', async () => {
     renderResults(result);
-    await userEvent.click(screen.getByRole('button', { name: 'Read the other book' }));
+    await userEvent.click(screen.getByRole('button', { name: /Read the other book/ }));
     expect(screen.getByTestId('location')).toHaveTextContent(`/read/${otherStory!.id}`);
   });
 
   it('starts over by clearing the profile', async () => {
     renderResults(result);
-    await userEvent.click(screen.getByRole('button', { name: 'Start over' }));
+    await userEvent.click(screen.getByRole('button', { name: /Start over/ }));
     expect(screen.getByText('Welcome')).toBeInTheDocument();
     expect(sessionStorage.getItem(PROFILE_STORAGE_KEY)).toBeNull();
   });

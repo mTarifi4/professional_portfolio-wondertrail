@@ -43,8 +43,7 @@ export function skillsPracticed(quiz: Quiz): Skill[] {
 
 /** A short line that cheers the child on, whatever the score. */
 export function encouragement({ score, total }: Pick<QuizResult, 'score' | 'total'>): string {
-  if (score === total) return 'Wow, every one right! You are a super reader!';
-  if (score * 2 >= total) return 'Great reading! You really paid attention.';
-  if (score > 0) return 'Good try! Every story makes you a stronger reader.';
-  return 'Nice try! Reading it again will help you spot the answers.';
+  if (score === total) return 'Story star!';
+  if (score * 2 >= total) return 'You did a lovely job!';
+  return 'Every story makes you a little stronger.';
 }

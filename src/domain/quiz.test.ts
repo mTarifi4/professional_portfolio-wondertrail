@@ -68,10 +68,10 @@ describe('SKILL_LABELS', () => {
 
 describe('encouragement', () => {
   it.each([
-    [3, 'Wow, every one right! You are a super reader!'],
-    [2, 'Great reading! You really paid attention.'],
-    [1, 'Good try! Every story makes you a stronger reader.'],
-    [0, 'Nice try! Reading it again will help you spot the answers.'],
+    [3, 'Story star!'],
+    [2, 'You did a lovely job!'],
+    [1, 'Every story makes you a little stronger.'],
+    [0, 'Every story makes you a little stronger.'],
   ])('cheers on a score of %i of 3', (score, line) => {
     expect(encouragement({ score, total: 3 })).toBe(line);
   });
