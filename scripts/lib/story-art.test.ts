@@ -4,21 +4,23 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import sharp from 'sharp';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { convertStoryArt, expectedSize } from './story-art.ts';
+import { classifyArtFile, convertStoryArt } from './story-art.ts';
 
-describe('expectedSize', () => {
+describe('classifyArtFile', () => {
   it.each([
-    ['cover.png', { width: 1024, height: 2048 }],
-    ['p1-top.png', { width: 1024, height: 1024 }],
-    ['p12-bottom.png', { width: 1024, height: 1024 }],
-  ])('knows the size of %s', (file, size) => {
-    expect(expectedSize(file)).toEqual(size);
+    ['cover.png', { kind: 'cover' }],
+    ['cover.jpeg', { kind: 'cover' }],
+    ['cover.svg', { kind: 'cover' }],
+    ['page-1.jpg', { kind: 'page', number: 1 }],
+    ['page-12.png', { kind: 'page', number: 12 }],
+  ])('recognises %s', (file, art) => {
+    expect(classifyArtFile(file)).toEqual(art);
   });
 
-  it.each(['P1-top.png', 'p1-middle.png', 'p1.png', 'cover.jpg'])(
+  it.each(['Page-1.png', 'page-0.png', 'page-1.svg', 'p1-top.png', 'cover.gif'])(
     'does not recognise %s',
     (file) => {
-      expect(expectedSize(file)).toBeUndefined();
+      expect(classifyArtFile(file)).toBeUndefined();
     },
   );
 });
@@ -28,10 +30,9 @@ describe('convertStoryArt', () => {
   let artDir: string;
   let outDir: string;
 
-  async function writePng(file: string, width: number, height: number) {
-    await sharp({ create: { width, height, channels: 3, background: '#888888' } })
-      .png()
-      .toFile(path.join(artDir, file));
+  async function writeImage(file: string, width: number, height: number) {
+    const image = sharp({ create: { width, height, channels: 3, background: '#888888' } });
+    await (file.endsWith('.png') ? image.png() : image.jpeg()).toFile(path.join(artDir, file));
   }
 
   beforeEach(async () => {
@@ -45,39 +46,50 @@ describe('convertStoryArt', () => {
     await rm(workDir, { recursive: true, force: true });
   });
 
-  it('converts correctly sized art to WebP', async () => {
-    await writePng('cover.png', 1024, 2048);
-    await writePng('p1-top.png', 1024, 1024);
-    await writePng('p1-bottom.png', 1024, 1024);
+  it('converts a cover and same-sized pages to WebP and reports their sizes', async () => {
+    await writeImage('cover.jpg', 600, 800);
+    await writeImage('page-1.jpeg', 300, 400);
+    await writeImage('page-2.png', 300, 400);
 
     const converted = await convertStoryArt(artDir, outDir);
 
-    expect(converted.map((c) => path.basename(c.file))).toEqual([
-      'cover.webp',
-      'p1-bottom.webp',
-      'p1-top.webp',
+    expect(converted.map((c) => [path.basename(c.file), c.width, c.height])).toEqual([
+      ['cover.webp', 600, 800],
+      ['page-1.webp', 300, 400],
+      ['page-2.webp', 300, 400],
     ]);
     expect(converted.every((c) => c.bytes > 0)).toBe(true);
-    const meta = await sharp(path.join(outDir, 'p1-top.webp')).metadata();
-    expect(meta).toMatchObject({ format: 'webp', width: 1024, height: 1024 });
+    expect((await sharp(path.join(outDir, 'page-1.webp')).metadata()).format).toBe('webp');
   });
 
-  it('names every wrong-sized file and writes nothing', async () => {
-    await writePng('cover.png', 1024, 1024);
-    await writePng('p1-top.png', 1000, 1024);
-    await writePng('p1-bottom.png', 1024, 1024);
+  it('names a page whose size differs and writes nothing', async () => {
+    await writeImage('cover.jpg', 300, 400);
+    await writeImage('page-1.jpg', 300, 400);
+    await writeImage('page-2.jpg', 310, 400);
 
     await expect(convertStoryArt(artDir, outDir)).rejects.toThrow(
-      /cover\.png: is 1024 × 1024 px, expected 1024 × 2048 px\n\s+p1-top\.png: is 1000 × 1024 px/,
+      'page-2.jpg: is 310 × 400 px, but page-1.jpg is 300 × 400 px',
     );
     await expect(readdir(outDir)).rejects.toThrow();
   });
 
-  it('rejects unexpected file names and a missing cover', async () => {
-    await writePng('page1.png', 1024, 1024);
+  it('reports a missing cover, a gap in the pages and unexpected names together', async () => {
+    await writeImage('page-1.jpg', 300, 400);
+    await writeImage('page-3.jpg', 300, 400);
+    await writeImage('p1-top.png', 300, 300);
 
     await expect(convertStoryArt(artDir, outDir)).rejects.toThrow(
-      /cover\.png is missing\n\s+page1\.png: unexpected name/,
+      /p1-top\.png: unexpected name.*\n\s+the cover is missing\n\s+page-2 is missing/,
+    );
+  });
+
+  it('rejects a page delivered twice', async () => {
+    await writeImage('cover.jpg', 300, 400);
+    await writeImage('page-1.jpg', 300, 400);
+    await writeImage('page-1.png', 300, 400);
+
+    await expect(convertStoryArt(artDir, outDir)).rejects.toThrow(
+      'page-1.png: page 1 is delivered twice',
     );
   });
 

@@ -16,8 +16,10 @@ try {
     path.join(root, 'art', storyId),
     path.join(root, 'public', 'stories', storyId),
   );
-  for (const { file, bytes } of converted) {
-    console.log(`${path.relative(root, file)}  ${Math.round(bytes / 1024)} KB`);
+  for (const { file, bytes, width, height } of converted) {
+    console.log(
+      `${path.relative(root, file)}  ${width} × ${height}  ${Math.round(bytes / 1024)} KB`,
+    );
   }
 } catch (error) {
   console.error(error instanceof Error ? error.message : error);
