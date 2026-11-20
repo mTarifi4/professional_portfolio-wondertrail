@@ -1,0 +1,27 @@
+.gate {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  align-items: center;
+  justify-content: center;
+  min-height: 100svh;
+  padding: var(--space-5);
+  text-align: center;
+}
+
+.icon {
+  margin: 0;
+  font-size: 4rem;
+}
+
+.title {
+  max-width: 20ch;
+  margin: 0;
+  font-size: 2rem;
+  color: var(--color-primary);
+}
+
+.detail {
+  margin: 0;
+  font-size: 1.25rem;
+}
