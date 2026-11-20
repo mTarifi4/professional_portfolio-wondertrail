@@ -6,16 +6,3 @@ import { afterEach } from 'vitest';
 afterEach(() => {
   cleanup();
 });
-
-// jsdom does no layout, so it ships neither of these. Inert stand-ins let layout hooks mount.
-class InertResizeObserver implements ResizeObserver {
-  observe(): void {}
-  unobserve(): void {}
-  disconnect(): void {}
-}
-globalThis.ResizeObserver ??= InertResizeObserver;
-
-// Script tests run in the node environment, where there is no document at all.
-if (typeof document !== 'undefined' && !('fonts' in document)) {
-  Object.defineProperty(document, 'fonts', { value: { ready: Promise.resolve() } });
-}
