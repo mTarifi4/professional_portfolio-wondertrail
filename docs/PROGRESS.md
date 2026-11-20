@@ -20,7 +20,7 @@ Status values: `Not started` · `In progress` · `In review` · `Done`
 | M5 | App shell | 05-app-shell | In review | #5 | Routes live in `AppRoutes.tsx` so tests can use a memory router |
 | M6 | Welcome screen | 05-app-shell | In review | #5 | Age is 7 large radio tiles |
 | M7 | Bookshelf | 05-app-shell | In review | #5 | |
-| M10 | Quiz and results | 06-quiz-results | Not started | | |
+| M10 | Quiz and results | 06-quiz-results | In review | #6 | A wrong answer's verdict names the right one, so it is not conveyed by colour alone |
 | M15 | Story content: ages 6–8 | 07-real-story | Not started | | Needs final art |
 | M15 | Story content: ages 9–12 | 07-real-story | Not started | | Needs final art |
 | — | Demo hardening | 08-demo-hardening | Not started | | |
