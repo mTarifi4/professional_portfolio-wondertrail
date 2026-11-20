@@ -4,9 +4,11 @@
   --color-text: #2b2d42;
   --color-muted: #6c757d;
   --color-primary: #ff6b35;
+  --color-primary-dark: #c2410c;
   --color-secondary: #3a86ff;
   --color-success: #2a9d8f;
   --color-error: #d62828;
+  --color-highlight: #ffd166;
 
   --space-1: 4px;
   --space-2: 8px;
@@ -16,6 +18,9 @@
   --space-6: 48px;
 
   --radius: 12px;
+  --radius-pill: 999px;
+  --shadow: 0 4px 12px rgb(43 45 66 / 0.15);
+  --touch-target: 56px;
   --font-family: 'Comic Neue', 'Comic Sans MS', cursive;
 
   color-scheme: light;
@@ -33,4 +38,15 @@
 body {
   margin: 0;
   min-height: 100svh;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 4px solid var(--color-secondary);
+  outline-offset: 3px;
 }
