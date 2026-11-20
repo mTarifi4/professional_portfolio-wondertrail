@@ -121,6 +121,17 @@
   margin: 0;
   font-size: 1.5rem;
   color: var(--color-muted);
+  /* Only show up if loading is actually slow, so a cached cover never flashes "Loading…". */
+  animation: appear-when-slow 0s 300ms both;
+}
+
+@keyframes appear-when-slow {
+  from {
+    visibility: hidden;
+  }
+  to {
+    visibility: visible;
+  }
 }
 
 .control {
