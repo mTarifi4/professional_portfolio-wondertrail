@@ -15,6 +15,7 @@ class InertResizeObserver implements ResizeObserver {
 }
 globalThis.ResizeObserver ??= InertResizeObserver;
 
-if (!('fonts' in document)) {
+// Script tests run in the node environment, where there is no document at all.
+if (typeof document !== 'undefined' && !('fonts' in document)) {
   Object.defineProperty(document, 'fonts', { value: { ready: Promise.resolve() } });
 }
