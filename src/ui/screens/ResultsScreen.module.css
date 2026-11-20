@@ -1,0 +1,69 @@
+.screen {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  align-items: center;
+  justify-content: center;
+  min-height: 100svh;
+  padding: var(--space-5);
+  text-align: center;
+}
+
+.trophy {
+  margin: 0;
+  font-size: 5rem;
+  line-height: 1;
+}
+
+.score {
+  margin: 0;
+  font-size: 3rem;
+  color: var(--color-primary);
+  text-shadow: 3px 3px 0 var(--color-highlight);
+}
+
+.cheer {
+  margin: 0;
+  font-size: 1.75rem;
+}
+
+.skillsHeading {
+  margin: var(--space-4) 0 0;
+  font-size: 1.375rem;
+  color: var(--color-muted);
+}
+
+.skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  justify-content: center;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.skill {
+  padding: var(--space-2) var(--space-4);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-surface);
+  background: var(--color-success);
+  border-radius: var(--radius-pill);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  justify-content: center;
+  margin-top: var(--space-5);
+}
+
+.primary {
+  composes: primary from '../buttons.module.css';
+}
+
+.secondary {
+  composes: secondary from '../buttons.module.css';
+}
