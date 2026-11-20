@@ -32,7 +32,7 @@ describe('ReaderScreen', () => {
 
   it('goes back to the shelf', async () => {
     renderAt(`/read/${story.id}`, routes, { profile });
-    await userEvent.click(screen.getByRole('button', { name: '‹ Back to shelf' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Bookshelf' }));
     expect(screen.getByText('Shelf')).toBeInTheDocument();
   });
 

@@ -50,4 +50,6 @@
 .bookArea {
   flex: 1;
   min-height: 0;
+  color: var(--color-night-text);
+  background: var(--color-night);
 }

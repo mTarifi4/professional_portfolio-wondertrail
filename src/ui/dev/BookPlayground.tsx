@@ -12,10 +12,11 @@ export function BookPlayground() {
   const debug = useDebug();
   const [storyId, setStoryId] = useState(stories[0]?.id ?? '');
   const [finished, setFinished] = useState(false);
+  const readerName = debug ? WORST_CASE_NAME : SAMPLE_NAME;
   const story = useMemo(() => {
     const selected = stories.find((s) => s.id === storyId);
-    return selected && personalize(selected, { name: debug ? WORST_CASE_NAME : SAMPLE_NAME });
-  }, [storyId, debug]);
+    return selected && personalize(selected, { name: readerName });
+  }, [storyId, readerName]);
 
   return (
     <main className={styles.bookPlayground}>
@@ -40,7 +41,14 @@ export function BookPlayground() {
         {finished && <p className={styles.hint}>Finish pressed.</p>}
       </header>
       <div className={styles.bookArea}>
-        {story && <Book key={story.id} story={story} onFinish={() => setFinished(true)} />}
+        {story && (
+          <Book
+            key={story.id}
+            story={story}
+            readerName={readerName}
+            onFinish={() => setFinished(true)}
+          />
+        )}
       </div>
     </main>
   );

@@ -1,4 +1,4 @@
-/* Text sizes are in cqw so the same cover reads well on the shelf and as the closed book. */
+/* Text sizes follow the cover width (cqw), clamped so they read well on the shelf and the book. */
 .cover {
   position: relative;
   width: 100%;
@@ -39,7 +39,7 @@
 /* On the shelf the kicker sits at the top; on the book everything gathers at the bottom. */
 .kicker {
   margin-bottom: auto;
-  font-size: 4.6cqw;
+  font-size: clamp(7px, 4.6cqw, 11px);
   font-weight: 900;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -56,7 +56,7 @@
 }
 
 .title {
-  font-size: 12cqw;
+  font-size: clamp(18px, 12cqw, 40px);
   font-weight: 900;
   line-height: 1.03;
   letter-spacing: -0.04em;
@@ -65,12 +65,12 @@
 
 .featuring {
   font-family: var(--font-comic);
-  font-size: 7cqw;
+  font-size: clamp(11px, 7cqw, 20px);
   font-weight: 700;
 }
 
 .ages {
-  font-size: 5cqw;
+  font-size: clamp(8px, 5cqw, 13px);
   font-weight: 900;
   letter-spacing: 0.12em;
   text-transform: uppercase;

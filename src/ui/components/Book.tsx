@@ -13,11 +13,15 @@ import type { Page, Story } from '../../domain/story';
 import { useDebug } from '../hooks/useDebug';
 import { usePreloadImages } from '../hooks/usePreloadImages';
 import styles from './Book.module.css';
+import { CoverArt } from './CoverArt';
+import { Icon } from './Icon';
 import { PageView } from './PageView';
 import { toSpreads } from './spreads';
 
 interface BookProps {
   story: Story;
+  /** Shown on the cover as "Featuring …". */
+  readerName: string;
   onFinish: () => void;
 }
 
@@ -57,12 +61,15 @@ function pageImages(view: View | undefined): string[] {
 }
 
 function viewLabel(story: Story, index: number): string {
-  if (index === 0) return `${story.title}, cover`;
+  if (index === 0) return 'The cover';
   const first = index * 2 - 1;
   const total = story.pages.length;
-  return first < total
-    ? `Pages ${first} and ${first + 1} of ${total}`
-    : `Page ${first} of ${total}`;
+  return first < total ? `Pages ${first}–${first + 1} of ${total}` : `Page ${first} of ${total}`;
+}
+
+function nextLabel(index: number, atEnd: boolean): string {
+  if (index === 0) return 'Open the book';
+  return atEnd ? 'Finish' : 'Turn the page';
 }
 
 /**
@@ -74,7 +81,7 @@ function viewLabel(story: Story, index: number): string {
  * from 0° to -180°, turning back from -180° to 0°, so both directions (and opening the cover) share
  * one mechanism.
  */
-export function Book({ story, onFinish }: BookProps) {
+export function Book({ story, readerName, onFinish }: BookProps) {
   const debug = useDebug();
   const views = useMemo(() => toViews(story.pages), [story.pages]);
   const [index, setIndex] = useState(0);
@@ -131,12 +138,9 @@ export function Book({ story, onFinish }: BookProps) {
       case 'cover':
         return (
           <div className={styles.cover}>
-            <img
-              className={coverLoaded ? styles.coverImage : `${styles.coverImage} ${styles.hidden}`}
-              src={story.cover.src}
-              alt={story.cover.alt}
-              draggable={false}
-            />
+            <div className={coverLoaded ? styles.coverArt : `${styles.coverArt} ${styles.hidden}`}>
+              <CoverArt story={story} featuring={readerName} />
+            </div>
             {!coverLoaded && <p className={styles.loading}>Loading…</p>}
           </div>
         );
@@ -154,20 +158,17 @@ export function Book({ story, onFinish }: BookProps) {
   const paper = (face: Face) => (face.kind === 'empty' ? '' : styles.paper);
 
   return (
-    <div className={styles.stage} onPointerDown={onPointerDown} onPointerUp={onPointerUp}>
-      <button
-        type="button"
-        className={index === 0 ? `${styles.control} ${styles.hidden}` : styles.control}
-        onClick={() => turnTo(index - 1)}
-        disabled={index === 0}
-        aria-label="Previous page"
-      >
-        ‹
-      </button>
+    <div className={styles.stage} style={{ '--page-ratio': pageRatio } as CSSProperties}>
+      <div className={styles.label}>
+        <span className={styles.eyebrow}>{index === 0 ? 'Ready when you are' : 'Your story'}</span>
+        <span role="status">{viewLabel(story, index)}</span>
+      </div>
 
       <div
         className={closed ? `${styles.book} ${styles.closed}` : styles.book}
-        style={{ '--page-ratio': pageRatio } as CSSProperties}
+        onPointerDown={onPointerDown}
+        onPointerUp={onPointerUp}
+        data-testid="book"
       >
         <div className={`${styles.slot} ${styles.left} ${paper(earlier.left)}`}>
           {renderFace(earlier.left)}
@@ -175,6 +176,7 @@ export function Book({ story, onFinish }: BookProps) {
         <div className={`${styles.slot} ${styles.right} ${paper(later.right)}`}>
           {renderFace(later.right)}
         </div>
+        {!closed && <span className={styles.gutter} aria-hidden="true" />}
         {turn && (
           <div
             className={`${styles.leaf} ${turn.to > turn.from ? styles.turnForward : styles.turnBack}`}
@@ -189,19 +191,34 @@ export function Book({ story, onFinish }: BookProps) {
         )}
       </div>
 
-      {/* One element for both roles, so keyboard focus stays put when "Next" becomes "Finish". */}
-      <button
-        type="button"
-        className={atEnd ? `${styles.control} ${styles.finish}` : styles.control}
-        onClick={atEnd ? onFinish : () => turnTo(index + 1)}
-        aria-label={atEnd ? undefined : 'Next page'}
-      >
-        {atEnd ? 'Finish' : '›'}
-      </button>
-
-      <p className={styles.status} aria-live="polite">
-        {viewLabel(story, index)}
-      </p>
+      <div className={styles.controls}>
+        <button
+          type="button"
+          className={styles.previous}
+          onClick={() => turnTo(index - 1)}
+          disabled={index === 0}
+          aria-label="Previous page"
+        >
+          <Icon name="arrow-left" />
+        </button>
+        <span className={styles.dots} aria-hidden="true">
+          {views.map((_, dot) => (
+            <span
+              key={dot}
+              className={dot === index ? `${styles.dot} ${styles.active}` : styles.dot}
+            />
+          ))}
+        </span>
+        {/* One element for every role, so keyboard focus stays put when its label changes. */}
+        <button
+          type="button"
+          className={styles.next}
+          onClick={atEnd ? onFinish : () => turnTo(index + 1)}
+        >
+          {nextLabel(index, atEnd)} <Icon name="arrow-right" size={19} />
+        </button>
+      </div>
+      <p className={styles.hint}>Use the arrows, your keyboard, or swipe to turn the page.</p>
     </div>
   );
 }
