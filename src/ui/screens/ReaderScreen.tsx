@@ -1,5 +1,6 @@
 import { Navigate, useNavigate, useParams } from 'react-router';
 import { Book } from '../components/Book';
+import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { usePersonalizedStory } from '../hooks/usePersonalizedStory';
 import styles from './ReaderScreen.module.css';
 
@@ -7,6 +8,7 @@ export function ReaderScreen() {
   const { storyId } = useParams();
   const story = usePersonalizedStory(storyId);
   const navigate = useNavigate();
+  useDocumentTitle(story?.title);
 
   if (!story) {
     return <Navigate to="/shelf" replace />;

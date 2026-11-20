@@ -47,6 +47,11 @@ describe('WelcomeScreen', () => {
     expect(screen.getByRole('radio', { name: '10' })).toBeChecked();
   });
 
+  it('titles the tab with the app name', () => {
+    renderAt('/', routes);
+    expect(document.title).toBe('StoryBook');
+  });
+
   it('limits the name field to 12 characters', () => {
     renderAt('/', routes);
     expect(screen.getByLabelText('What’s your name?')).toHaveAttribute('maxLength', '12');

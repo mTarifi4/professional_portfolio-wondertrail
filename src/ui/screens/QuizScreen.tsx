@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Navigate, useNavigate, useParams } from 'react-router';
 import { scoreQuiz } from '../../domain/quiz';
 import { QuestionCard } from '../components/QuestionCard';
+import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { usePersonalizedStory } from '../hooks/usePersonalizedStory';
 import styles from './QuizScreen.module.css';
 
@@ -10,6 +11,7 @@ export function QuizScreen() {
   const story = usePersonalizedStory(storyId);
   const navigate = useNavigate();
   const [answers, setAnswers] = useState<number[]>([]);
+  useDocumentTitle(story && `${story.title} quiz`);
 
   if (!story) {
     return <Navigate to="/shelf" replace />;

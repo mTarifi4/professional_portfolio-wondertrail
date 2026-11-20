@@ -1,6 +1,7 @@
 import { Navigate, useLocation, useNavigate, useParams } from 'react-router';
 import { getStory, stories } from '../../content';
 import { QuizResultSchema, SKILL_LABELS, encouragement, skillsPracticed } from '../../domain/quiz';
+import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { useProfile, useRequiredProfile } from '../profile/useProfile';
 import styles from './ResultsScreen.module.css';
 
@@ -10,6 +11,7 @@ export function ResultsScreen() {
   const { name } = useRequiredProfile();
   const { clear } = useProfile();
   const navigate = useNavigate();
+  useDocumentTitle('Your score');
 
   const story = storyId === undefined ? undefined : getStory(storyId);
   if (!story) {

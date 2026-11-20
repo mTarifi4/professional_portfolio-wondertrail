@@ -2,6 +2,7 @@ import { useNavigate } from 'react-router';
 import { stories } from '../../content';
 import type { Story } from '../../domain/story';
 import { BookCover } from '../components/BookCover';
+import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { useProfile, useRequiredProfile } from '../profile/useProfile';
 import styles from './BookshelfScreen.module.css';
 
@@ -13,6 +14,7 @@ export function BookshelfScreen() {
   const profile = useRequiredProfile();
   const { clear } = useProfile();
   const navigate = useNavigate();
+  useDocumentTitle('Pick a book');
 
   function startOver() {
     clear();
