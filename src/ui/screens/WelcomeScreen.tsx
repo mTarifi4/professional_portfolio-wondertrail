@@ -38,7 +38,7 @@ export function WelcomeScreen() {
 
   return (
     <main className={styles.screen}>
-      <h1 className={styles.title}>StoryBook</h1>
+      <h1 className={styles.title}>WonderTrail</h1>
       <p className={styles.tagline}>Stories where you are the hero!</p>
 
       <form className={styles.card} onSubmit={onSubmit} noValidate>

@@ -47,7 +47,7 @@ describe('validateAge', () => {
   });
 
   it.each([5, 13])('rejects %s as out of range', (age) => {
-    expect(validateAge(age)).toEqual({ ok: false, error: 'StoryBook is for ages 6 to 12' });
+    expect(validateAge(age)).toEqual({ ok: false, error: 'WonderTrail is for ages 6 to 12' });
   });
 
   it.each([undefined, null, '', 'seven', 7.5, Number.NaN, '7.5'])(

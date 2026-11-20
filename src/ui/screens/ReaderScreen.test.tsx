@@ -22,7 +22,7 @@ describe('ReaderScreen', () => {
     renderAt(`/read/${story.id}`, routes, { profile });
     expect(screen.getByRole('heading', { name: story.title })).toBeInTheDocument();
     expect(screen.getByRole('img', { name: story.cover.alt })).toBeInTheDocument();
-    expect(document.title).toBe(`${story.title} · StoryBook`);
+    expect(document.title).toBe(`${story.title} · WonderTrail`);
   });
 
   it('sends an unknown story back to the shelf', () => {

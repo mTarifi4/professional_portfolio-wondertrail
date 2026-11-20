@@ -50,7 +50,7 @@ describe('WelcomeScreen', () => {
 
   it('titles the tab with the app name', () => {
     renderAt('/', routes);
-    expect(document.title).toBe('StoryBook');
+    expect(document.title).toBe('WonderTrail');
   });
 
   it('limits the name field to 12 characters', () => {

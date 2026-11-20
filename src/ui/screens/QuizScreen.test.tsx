@@ -30,7 +30,7 @@ describe('QuizScreen', () => {
   it('shows the first question with progress', () => {
     renderAt(`/quiz/${story.id}`, routes, { profile });
     expect(screen.getByText(`Question 1 of ${questions.length}`)).toBeInTheDocument();
-    expect(document.title).toBe(`${story.title} quiz · StoryBook`);
+    expect(document.title).toBe(`${story.title} quiz · WonderTrail`);
     expect(screen.getByRole('heading', { level: 2 })).toHaveTextContent(
       questions[0]!.prompt.replaceAll('{{name}}', 'Ava'),
     );

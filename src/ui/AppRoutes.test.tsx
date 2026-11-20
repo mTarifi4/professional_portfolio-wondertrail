@@ -18,7 +18,7 @@ function renderRoutesAt(path: string, profile?: ChildProfile) {
   );
 }
 
-const welcomeHeading = () => screen.queryByRole('heading', { level: 1, name: 'StoryBook' });
+const welcomeHeading = () => screen.queryByRole('heading', { level: 1, name: 'WonderTrail' });
 
 describe('AppRoutes', () => {
   afterEach(() => {

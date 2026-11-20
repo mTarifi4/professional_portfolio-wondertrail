@@ -28,7 +28,7 @@ describe('BookshelfScreen', () => {
     renderAt('/shelf', routes, { profile: { name: 'Ava', age: 7, avatarId: 'red-panda' } });
     expect(screen.getByRole('heading', { name: 'Hi Ava!' })).toBeInTheDocument();
     expect(screen.getAllByRole('listitem')).toHaveLength(2);
-    expect(document.title).toBe('Pick a book · StoryBook');
+    expect(document.title).toBe('Pick a book · WonderTrail');
   });
 
   it('highlights the younger book for a 7-year-old', () => {

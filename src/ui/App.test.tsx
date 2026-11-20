@@ -5,6 +5,6 @@ import { App } from './App';
 describe('App', () => {
   it('starts on the welcome screen', () => {
     render(<App />);
-    expect(screen.getByRole('heading', { level: 1, name: 'StoryBook' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: 'WonderTrail' })).toBeInTheDocument();
   });
 });

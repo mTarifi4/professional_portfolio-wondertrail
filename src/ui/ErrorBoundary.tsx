@@ -21,7 +21,7 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
   }
 
   componentDidCatch(error: unknown, info: ErrorInfo): void {
-    console.error('StoryBook hit an error', error, info.componentStack);
+    console.error('WonderTrail hit an error', error, info.componentStack);
   }
 
   render(): ReactNode {

@@ -1,41 +1,80 @@
 /* Shared button looks. Screens use them with `composes: primary from '../buttons.module.css'`. */
 .base {
   display: inline-flex;
-  gap: var(--space-2);
+  gap: var(--space-3);
   align-items: center;
   justify-content: center;
-  min-width: var(--touch-target);
   min-height: var(--touch-target);
-  padding: var(--space-2) var(--space-4);
-  font-size: 1.375rem;
-  font-weight: 700;
+  padding: 0 22px;
+  font-size: 15px;
+  font-weight: 900;
   cursor: pointer;
-  border: none;
-  border-radius: var(--radius-pill);
+  border: 0;
+  border-radius: var(--radius-small);
+  transition:
+    transform 160ms ease,
+    background-color 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.base:hover {
+  transform: translateY(-2px);
+}
+
+.base:active {
+  transform: translateY(3px);
 }
 
 .primary {
   composes: base;
-  color: var(--color-surface);
-  background: var(--color-primary-dark);
-  box-shadow: var(--shadow);
+  color: #ffffff;
+  background: var(--color-primary);
+  box-shadow:
+    0 5px 0 var(--color-primary-shadow),
+    0 10px 22px rgb(72 55 134 / 0.15);
 }
 
 .primary:hover {
-  background: var(--color-primary);
+  background: var(--color-primary-dark);
 }
 
 .secondary {
   composes: base;
-  color: var(--color-secondary);
-  background: var(--color-surface);
-  box-shadow: inset 0 0 0 3px var(--color-secondary);
+  color: var(--color-primary-dark);
+  background: #ffffff;
+  border: 1px solid #e7e0f2;
+  box-shadow: 0 3px 0 #e3dceb;
+}
+
+.secondary:hover {
+  background: #f6f2ff;
+}
+
+/* The gold button of the dark reading room. */
+.accent {
+  composes: base;
+  color: #2c2740;
+  background: var(--color-accent);
+  box-shadow: 0 4px 0 var(--color-accent-shadow);
+}
+
+.accent:hover {
+  background: #f8d991;
 }
 
 .link {
   composes: base;
-  font-size: 1.125rem;
+  font-size: 14px;
   color: var(--color-muted);
   text-decoration: underline;
   background: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .base,
+  .base:hover,
+  .base:active {
+    transition: none;
+    transform: none;
+  }
 }

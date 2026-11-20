@@ -32,7 +32,7 @@ export function validateAge(raw: unknown): ValidationResult<number> {
     return { ok: false, error: 'Please pick your age' };
   }
   if (age < MIN_AGE || age > MAX_AGE) {
-    return { ok: false, error: `StoryBook is for ages ${MIN_AGE} to ${MAX_AGE}` };
+    return { ok: false, error: `WonderTrail is for ages ${MIN_AGE} to ${MAX_AGE}` };
   }
   return { ok: true, value: age };
 }

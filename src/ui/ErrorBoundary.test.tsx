@@ -37,7 +37,7 @@ describe('ErrorBoundary', () => {
     expect(screen.getByRole('heading', { name: 'Oops, let’s start again' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Start again' })).toBeInTheDocument();
     expect(consoleError).toHaveBeenCalledWith(
-      'StoryBook hit an error',
+      'WonderTrail hit an error',
       expect.objectContaining({ message: 'boom' }),
       expect.any(String),
     );
