@@ -67,7 +67,7 @@ export function WelcomeScreen() {
           aria-invalid={errors.age !== undefined}
           aria-describedby={errors.age ? 'child-age-error' : undefined}
         >
-          <legend className={styles.label}>How old are you?</legend>
+          <legend className={styles.legend}>How old are you?</legend>
           <div className={styles.ages}>
             {AGES.map((option) => (
               <label key={option} className={styles.age}>

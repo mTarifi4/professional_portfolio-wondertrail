@@ -21,9 +21,8 @@
 /* Covers are 1:2, so their width follows from the height left after the heading and footer. */
 .shelf {
   display: flex;
-  flex: 1;
   gap: var(--space-6);
-  align-items: flex-start;
+  align-items: stretch;
   justify-content: center;
   padding: 0;
   margin: 0;
@@ -31,6 +30,7 @@
 }
 
 .slot {
+  display: flex;
   width: clamp(180px, (100svh - 420px) / 2, 280px);
 }
 

@@ -50,6 +50,13 @@
   font-weight: 700;
 }
 
+/* A legend ignores the fieldset's flex alignment, so centre it explicitly. */
+.legend {
+  composes: label;
+  width: 100%;
+  text-align: center;
+}
+
 .nameInput {
   width: 100%;
   min-height: var(--touch-target);
