@@ -1,0 +1,198 @@
+{
+  "id": "quantum-maze",
+  "title": "Cookie Scout and the Quantum Maze",
+  "description": "Join Cookie Scout to explore quantum computing and find a path through the cosmic maze.",
+  "ageRange": {
+    "min": 9,
+    "max": 12
+  },
+  "skills": ["literacy", "stem"],
+  "cover": {
+    "src": "/stories/quantum-maze/cover.webp",
+    "alt": "A glowing maze of quantum paths under a starry sky.",
+    "width": 640,
+    "height": 960
+  },
+  "pages": [
+    {
+      "id": "p1",
+      "image": {
+        "src": "/stories/quantum-maze/page-1.webp",
+        "alt": "Cookie Scout studies a giant maze at galactic headquarters while a robot explains regular computers.",
+        "width": 838,
+        "height": 1141
+      },
+      "bubbles": [
+        {
+          "id": "quantum-p1-b1",
+          "mode": "inside",
+          "box": {
+            "x": 4.3,
+            "y": 7.89,
+            "width": 24.22,
+            "height": 14.55
+          },
+          "text": "Emergency, {{name}}! Find the secret path through this giant maze and stop the cosmic dust storm. A regular computer is too slow!",
+          "maxChars": 153
+        },
+        {
+          "id": "quantum-p1-b2",
+          "mode": "inside",
+          "box": {
+            "x": 8.59,
+            "y": 54.51,
+            "width": 34.37,
+            "height": 11.22
+          },
+          "text": "Regular computers work like light switches. They check one door at a time—like walking through the maze on foot!",
+          "maxChars": 129
+        }
+      ]
+    },
+    {
+      "id": "p2",
+      "image": {
+        "src": "/stories/quantum-maze/page-2.webp",
+        "alt": "Cookie Scout spins a coin to explain qubits, then quantum copies race through the maze.",
+        "width": 838,
+        "height": 1141
+      },
+      "bubbles": [
+        {
+          "id": "quantum-p2-b1",
+          "mode": "inside",
+          "box": {
+            "x": 7.76,
+            "y": 3.68,
+            "width": 30.91,
+            "height": 11.48
+          },
+          "text": "Enter quantum power! A flat coin is heads or tails. Spin it super fast, and it’s both at the same time!",
+          "maxChars": 119
+        },
+        {
+          "id": "quantum-p2-b2",
+          "mode": "inside",
+          "box": {
+            "x": 55.61,
+            "y": 87.03,
+            "width": 34.84,
+            "height": 9.38
+          },
+          "text": "Quantum bits can be two things at once, so we try every door at the exact same millisecond!",
+          "maxChars": 105
+        }
+      ]
+    },
+    {
+      "id": "p3",
+      "image": {
+        "src": "/stories/quantum-maze/page-3.webp",
+        "alt": "Cookie Scout demonstrates quantum entanglement, then protects a quantum computer in an extremely cold lab.",
+        "width": 838,
+        "height": 1141
+      },
+      "bubbles": [
+        {
+          "id": "quantum-p3-b1",
+          "mode": "inside",
+          "box": {
+            "x": 9.79,
+            "y": 1.05,
+            "width": 44.87,
+            "height": 8.5
+          },
+          "text": "Quantum bits can be magic twins! What happens to one instantly happens to the other, even miles away!",
+          "maxChars": 117
+        },
+        {
+          "id": "quantum-p3-b2",
+          "mode": "inside",
+          "box": {
+            "x": 58.23,
+            "y": 54.16,
+            "width": 32.1,
+            "height": 9.82
+          },
+          "text": "Quantum bits are super sensitive! Noise or warmth can disturb them, so we keep them in a freezer colder than outer space!",
+          "maxChars": 140
+        }
+      ]
+    },
+    {
+      "id": "p4",
+      "image": {
+        "src": "/stories/quantum-maze/page-4.webp",
+        "alt": "Cookie Scout finds the maze route in a flash, then celebrates with the robot.",
+        "width": 838,
+        "height": 1141
+      },
+      "bubbles": [
+        {
+          "id": "quantum-p4-b1",
+          "mode": "inside",
+          "box": {
+            "x": 67.66,
+            "y": 3.59,
+            "width": 24.34,
+            "height": 9.03
+          },
+          "text": "Super-fast math complete! Path found in one second—not 1,000 years!",
+          "maxChars": 78
+        },
+        {
+          "id": "quantum-p4-b2",
+          "mode": "inside",
+          "box": {
+            "x": 56.44,
+            "y": 54.43,
+            "width": 27.57,
+            "height": 10.78
+          },
+          "text": "Mission accomplished, {{name}}! Quantum computers help invent new medicines, design cleaner cars, and save our planet!",
+          "maxChars": 141
+        }
+      ]
+    }
+  ],
+  "quiz": {
+    "questions": [
+      {
+        "id": "quantum-q1",
+        "prompt": "What did {{name}} help Cookie Scout find?",
+        "options": [
+          "A secret path through the maze",
+          "A missing spaceship key",
+          "A shortcut to the kitchen"
+        ],
+        "correctIndex": 0,
+        "skill": "literacy",
+        "explanation": "Cookie Scout needed a path through the maze to stop the cosmic dust storm."
+      },
+      {
+        "id": "quantum-q2",
+        "prompt": "What does the spinning coin help explain?",
+        "options": [
+          "A qubit can be heads and tails at once",
+          "A coin can fly through a maze",
+          "Computers need coins to work"
+        ],
+        "correctIndex": 0,
+        "skill": "stem",
+        "explanation": "The story uses a spinning coin to show how a qubit can represent more than one possibility at a time."
+      },
+      {
+        "id": "quantum-q3",
+        "prompt": "Why are quantum bits kept extremely cold?",
+        "options": [
+          "Heat and noise can disturb them",
+          "They need ice to make electricity",
+          "They work only in the dark"
+        ],
+        "correctIndex": 0,
+        "skill": "stem",
+        "explanation": "Quantum bits are sensitive, so warmth and noise can make them lose their delicate state."
+      }
+    ]
+  }
+}

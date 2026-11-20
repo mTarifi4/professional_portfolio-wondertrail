@@ -25,7 +25,7 @@ describe('AppRoutes', () => {
     sessionStorage.clear();
   });
 
-  it.each(['/shelf', '/read/placeholder-young', '/quiz/x', '/results/x'])(
+  it.each(['/shelf', '/read/cookie-crusader', '/quiz/x', '/results/x'])(
     'redirects %s to the welcome screen without a profile',
     (path) => {
       renderRoutesAt(path);
