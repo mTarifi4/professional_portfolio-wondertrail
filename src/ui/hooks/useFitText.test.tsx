@@ -43,7 +43,13 @@ describe('useFitText', () => {
     expect(screen.getByText('Far too much text').style.fontSize).toBe(`${FIT_TEXT.min}cqw`);
   });
 
-  it('hands word breaking back to the stylesheet after measuring', () => {
+  it('keeps normal word wrapping when the text fits', () => {
+    fakeLayout(10);
+    render(<Fitted text="Fits" />);
+    expect(screen.getByText('Fits').style.overflowWrap).toBe('normal');
+  });
+
+  it('lets the stylesheet break words anywhere when the text never fits', () => {
     fakeLayout(100);
     render(<Fitted text="Unbreakable" />);
     expect(screen.getByText('Unbreakable').style.overflowWrap).toBe('');

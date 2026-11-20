@@ -11,22 +11,21 @@ function fitsBox(element: HTMLElement): boolean {
  * through React state; that also avoids a re-render per step.
  */
 function fit(element: HTMLElement): void {
-  // Measure with normal wrapping so a long word makes the font shrink instead of being split. The
-  // stylesheet's `overflow-wrap: anywhere` is restored afterwards as the last resort at the floor.
+  // Measure with normal wrapping so a long word makes the font shrink instead of being split.
   element.style.overflowWrap = 'normal';
   let size: number = FIT_TEXT.max;
+  let fits: boolean;
   for (;;) {
     element.style.fontSize = `${size}cqw`;
-    const next = nextFontSize({
-      current: size,
-      fits: fitsBox(element),
-      min: FIT_TEXT.min,
-      step: FIT_TEXT.step,
-    });
+    fits = fitsBox(element);
+    const next = nextFontSize({ current: size, fits, min: FIT_TEXT.min, step: FIT_TEXT.step });
     if (next === undefined) break;
     size = next;
   }
-  element.style.overflowWrap = '';
+  // Keep normal wrapping when the text fits: scroll sizes are rounded to whole pixels, so a word
+  // that measured as fitting may overflow by a fraction and would then be split mid-word. Only at
+  // the floor does the stylesheet's `overflow-wrap: anywhere` take over as the last resort.
+  element.style.overflowWrap = fits ? 'normal' : '';
 }
 
 /** Keeps `text` inside the element: fits before paint, again once web fonts load, and on resize. */
