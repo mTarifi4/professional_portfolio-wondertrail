@@ -1,6 +1,7 @@
 import { act, render, screen } from '@testing-library/react';
-import { afterEach, describe, expect, it } from 'vitest';
-import { ScreenSizeGate } from './ScreenSizeGate';
+import userEvent from '@testing-library/user-event';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { NOTICE_MS, ScreenSizeGate } from './ScreenSizeGate';
 
 const original = { width: window.innerWidth, height: window.innerHeight };
 
@@ -17,34 +18,58 @@ function renderGate() {
   );
 }
 
+const notice = () => screen.queryByRole('alertdialog');
+
 describe('ScreenSizeGate', () => {
   afterEach(() => {
+    vi.useRealTimers();
     resizeTo(original.width, original.height);
   });
 
-  it('shows the app on a landscape screen', () => {
+  it('shows only the app on a landscape screen', () => {
     resizeTo(1366, 1024);
     renderGate();
     expect(screen.getByText('The app')).toBeInTheDocument();
+    expect(notice()).not.toBeInTheDocument();
   });
 
-  it('asks phone users for a bigger screen', () => {
+  it('warns phone users over the app, which is already there underneath', () => {
     resizeTo(390, 844);
     renderGate();
-    expect(
-      screen.getByRole('heading', { name: 'WonderTrail works best on a tablet or computer' }),
-    ).toBeInTheDocument();
-    expect(screen.queryByText('The app')).not.toBeInTheDocument();
+    expect(notice()).toHaveAccessibleName('WonderTrail works best on a tablet or computer');
+    expect(screen.getByText('The app')).toBeInTheDocument();
   });
 
-  it('updates live when a tablet is rotated', () => {
+  it('puts focus on Continue anyway, which closes the warning', async () => {
+    resizeTo(390, 844);
+    renderGate();
+    const button = screen.getByRole('button', { name: 'Continue anyway' });
+    expect(button).toHaveFocus();
+
+    await userEvent.click(button);
+    expect(notice()).not.toBeInTheDocument();
+  });
+
+  it('closes the warning on its own after a few seconds, for the rest of the visit', () => {
+    vi.useFakeTimers();
+    resizeTo(390, 844);
+    renderGate();
+
+    act(() => vi.advanceTimersByTime(NOTICE_MS - 1));
+    expect(notice()).toBeInTheDocument();
+    act(() => vi.advanceTimersByTime(1));
+    expect(notice()).not.toBeInTheDocument();
+
+    act(() => resizeTo(380, 800));
+    expect(notice()).not.toBeInTheDocument();
+  });
+
+  it('asks for landscape in portrait, and clears when the tablet is rotated', () => {
     resizeTo(1024, 1366);
     renderGate();
-    expect(
-      screen.getByRole('heading', { name: 'Please turn your tablet sideways' }),
-    ).toBeInTheDocument();
+    expect(notice()).toHaveAccessibleName('Please turn your tablet sideways');
 
     act(() => resizeTo(1366, 1024));
-    expect(screen.getByText('The app')).toBeInTheDocument();
+    expect(notice()).not.toBeInTheDocument();
   });
 });
