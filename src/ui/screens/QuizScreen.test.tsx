@@ -14,7 +14,7 @@ const routes = (
     <Route path="/results/:storyId" element={<p>Results</p>} />
   </Route>
 );
-const profile = { name: 'Ava', age: 7 };
+const profile = { name: 'Ava', age: 7, avatarId: 'red-panda' };
 const story = stories[0]!;
 const { questions } = story.quiz;
 

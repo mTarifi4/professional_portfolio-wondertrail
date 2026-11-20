@@ -14,7 +14,10 @@ function personalizedJson() {
 
 describe('usePersonalizedStory', () => {
   beforeEach(() => {
-    sessionStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify({ name: 'Ava', age: 7 }));
+    sessionStorage.setItem(
+      PROFILE_STORAGE_KEY,
+      JSON.stringify({ name: 'Ava', age: 7, avatarId: 'red-panda' }),
+    );
   });
 
   afterEach(() => {

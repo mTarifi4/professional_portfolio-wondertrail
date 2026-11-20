@@ -18,7 +18,7 @@ Open http://localhost:5173. Useful URL flags:
 | URL | Shows |
 | --- | --- |
 | `/?debug=1` (any screen) | Bubble boxes outlined with their ids; text uses the widest 12-letter name `WWWWWWWWWWWW` |
-| `/?playground=panels` | Every panel of every story at an adjustable width (dev server only) |
+| `/?playground=pages` | Every page of every story at an adjustable width (dev server only) |
 | `/?playground=book` | The book reader for either story, outside the app flow (dev server only) |
 
 To check the production build: `npm run build && npm run preview`, then open http://localhost:4173.

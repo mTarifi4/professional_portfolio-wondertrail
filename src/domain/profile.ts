@@ -44,6 +44,7 @@ export const ChildProfileSchema = z.strictObject({
     return result.ok && result.value === name;
   }, 'Invalid name'),
   age: z.number().refine((age) => validateAge(age).ok, 'Invalid age'),
+  avatarId: z.string().regex(/\S/, 'Invalid avatar'),
 });
 
 export type ChildProfile = z.infer<typeof ChildProfileSchema>;

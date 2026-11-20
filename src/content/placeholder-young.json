@@ -1,6 +1,7 @@
 {
   "id": "placeholder-young",
   "title": "The Moon Garden",
+  "description": "A child and a robot grow the first garden on the Moon.",
   "ageRange": {
     "min": 6,
     "max": 8
@@ -9,158 +10,124 @@
   "cover": {
     "src": "/stories/placeholder-young/cover.webp",
     "alt": "Placeholder cover for The Moon Garden",
-    "width": 1024,
-    "height": 2048
+    "width": 768,
+    "height": 1024
   },
   "pages": [
     {
       "id": "p1",
-      "panels": [
+      "image": {
+        "src": "/stories/placeholder-young/page-1.webp",
+        "alt": "Placeholder: a child waves from a Moon base / seeds, a bag of soil and a glass dome",
+        "width": 768,
+        "height": 1024
+      },
+      "bubbles": [
         {
-          "image": {
-            "src": "/stories/placeholder-young/p1-top.webp",
-            "alt": "Placeholder: a child waves from a Moon base",
-            "width": 1024,
-            "height": 1024
+          "id": "p1-b1",
+          "mode": "inside",
+          "box": {
+            "x": 8,
+            "y": 3.0,
+            "width": 50,
+            "height": 12.0
           },
-          "bubbles": [
-            {
-              "id": "p1-top-1",
-              "box": {
-                "x": 8,
-                "y": 6,
-                "width": 50,
-                "height": 24
-              },
-              "text": "Hi, I’m {{name}}! Want to grow a garden on the Moon?",
-              "maxChars": 65
-            }
-          ]
+          "text": "Hi, I’m {{name}}! Want to grow a garden on the Moon?",
+          "maxChars": 65
         },
         {
-          "image": {
-            "src": "/stories/placeholder-young/p1-bottom.webp",
-            "alt": "Placeholder: seeds, a bag of soil and a glass dome",
-            "width": 1024,
-            "height": 1024
+          "id": "p1-b2",
+          "mode": "inside",
+          "box": {
+            "x": 40,
+            "y": 54.0,
+            "width": 52,
+            "height": 11.0
           },
-          "bubbles": [
-            {
-              "id": "p1-bottom-1",
-              "box": {
-                "x": 40,
-                "y": 8,
-                "width": 52,
-                "height": 22
-              },
-              "text": "First we need seeds, soil and a big glass dome.",
-              "maxChars": 55
-            }
-          ]
+          "text": "First we need seeds, soil and a big glass dome.",
+          "maxChars": 55
         }
       ]
     },
     {
       "id": "p2",
-      "panels": [
+      "image": {
+        "src": "/stories/placeholder-young/page-2.webp",
+        "alt": "Placeholder: a robot points at the glass dome / the dome sits on grey Moon dust",
+        "width": 768,
+        "height": 1024
+      },
+      "bubbles": [
         {
-          "image": {
-            "src": "/stories/placeholder-young/p2-top.webp",
-            "alt": "Placeholder: a robot points at the glass dome",
-            "width": 1024,
-            "height": 1024
+          "id": "p2-b1",
+          "mode": "inside",
+          "box": {
+            "x": 6,
+            "y": 3.0,
+            "width": 40,
+            "height": 9.0
           },
-          "bubbles": [
-            {
-              "id": "p2-top-1",
-              "box": {
-                "x": 6,
-                "y": 6,
-                "width": 40,
-                "height": 18
-              },
-              "text": "Why a dome, {{name}}?",
-              "maxChars": 29
-            },
-            {
-              "id": "p2-top-2",
-              "box": {
-                "x": 52,
-                "y": 34,
-                "width": 42,
-                "height": 26
-              },
-              "text": "The Moon has no air. The dome keeps air in for the plants!",
-              "maxChars": 67
-            }
-          ]
+          "text": "Why a dome, {{name}}?",
+          "maxChars": 29
         },
         {
-          "image": {
-            "src": "/stories/placeholder-young/p2-bottom.webp",
-            "alt": "Placeholder: the dome sits on grey Moon dust",
-            "width": 1024,
-            "height": 1024
+          "id": "p2-b2",
+          "mode": "inside",
+          "box": {
+            "x": 52,
+            "y": 17.0,
+            "width": 42,
+            "height": 13.0
           },
-          "bubbles": []
+          "text": "The Moon has no air. The dome keeps air in for the plants!",
+          "maxChars": 67
         }
       ]
     },
     {
       "id": "p3",
-      "panels": [
+      "image": {
+        "src": "/stories/placeholder-young/page-3.webp",
+        "alt": "Placeholder: a tiny green sprout inside the dome / the child and the robot cheer",
+        "width": 768,
+        "height": 1024
+      },
+      "bubbles": [
         {
-          "image": {
-            "src": "/stories/placeholder-young/p3-top.webp",
-            "alt": "Placeholder: a tiny green sprout inside the dome",
-            "width": 1024,
-            "height": 1024
+          "id": "p3-b1",
+          "mode": "inside",
+          "box": {
+            "x": 30,
+            "y": 4.0,
+            "width": 40,
+            "height": 8.0
           },
-          "bubbles": [
-            {
-              "id": "p3-top-1",
-              "box": {
-                "x": 30,
-                "y": 8,
-                "width": 40,
-                "height": 16
-              },
-              "text": "Look! A tiny green sprout!",
-              "maxChars": 30
-            }
-          ]
+          "text": "Look! A tiny green sprout!",
+          "maxChars": 30
         },
         {
-          "image": {
-            "src": "/stories/placeholder-young/p3-bottom.webp",
-            "alt": "Placeholder: the child and the robot cheer",
-            "width": 1024,
-            "height": 1024
+          "id": "p3-b2",
+          "mode": "inside",
+          "box": {
+            "x": 6,
+            "y": 53.0,
+            "width": 46,
+            "height": 11.0
           },
-          "bubbles": [
-            {
-              "id": "p3-bottom-1",
-              "box": {
-                "x": 6,
-                "y": 6,
-                "width": 46,
-                "height": 22
-              },
-              "text": "{{name}}, you are a real Moon gardener!",
-              "maxChars": 50
-            },
-            {
-              "id": "p3-bottom-2",
-              "box": {
-                "x": 56,
-                "y": 40,
-                "width": 38,
-                "height": 18
-              },
-              "text": "We did it together!",
-              "maxChars": 22
-            }
-          ]
+          "text": "{{name}}, you are a real Moon gardener!",
+          "maxChars": 50
+        },
+        {
+          "id": "p3-b3",
+          "mode": "inside",
+          "box": {
+            "x": 56,
+            "y": 70.0,
+            "width": 38,
+            "height": 9.0
+          },
+          "text": "We did it together!",
+          "maxChars": 22
         }
       ]
     }

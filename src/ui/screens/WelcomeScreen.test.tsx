@@ -38,11 +38,12 @@ describe('WelcomeScreen', () => {
     expect(JSON.parse(sessionStorage.getItem(PROFILE_STORAGE_KEY) ?? 'null')).toEqual({
       name: 'Ava',
       age: 7,
+      avatarId: 'red-panda',
     });
   });
 
   it('prefills an existing profile', () => {
-    renderAt('/', routes, { profile: { name: 'Mary-Jane', age: 10 } });
+    renderAt('/', routes, { profile: { name: 'Mary-Jane', age: 10, avatarId: 'red-panda' } });
     expect(screen.getByLabelText('What’s your name?')).toHaveValue('Mary-Jane');
     expect(screen.getByRole('radio', { name: '10' })).toBeChecked();
   });

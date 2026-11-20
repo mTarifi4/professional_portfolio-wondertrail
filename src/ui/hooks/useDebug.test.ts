@@ -17,7 +17,7 @@ describe('useDebug', () => {
   });
 
   it('is on alongside other parameters', () => {
-    expect(debugAt('/?playground=panels&debug=1')).toBe(true);
+    expect(debugAt('/?playground=pages&debug=1')).toBe(true);
   });
 
   it.each(['/', '/?debug=0', '/?debug=true', '/?debug'])('is off for %s', (url) => {

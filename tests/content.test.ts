@@ -6,6 +6,7 @@ import {
   checkBubbleIds,
   checkBubbleLengths,
   checkImages,
+  checkPageSizes,
   checkQuiz,
   checkStorySet,
   checkTokens,
@@ -31,7 +32,7 @@ function variant(change: (story: Story) => void): Story {
 }
 
 function firstBubble(story: Story) {
-  return story.pages[0]!.panels[0].bubbles[0]!;
+  return story.pages[0]!.bubbles[0]!;
 }
 
 const older = variant((s) => {
@@ -43,7 +44,7 @@ describe('content rules catch bad content', () => {
   it('1: names the file and bubble when a story does not parse', () => {
     const broken = variant((s) => Object.assign(firstBubble(s).box, { x: 90, width: 20 }));
     expect(parseStoryFiles({ 'broken.json': broken }).problems).toEqual([
-      'broken.json › page p1 › top panel › bubble p1-top-1 › box › width: Bubble box goes past the right edge of the panel (x + width > 100)',
+      'broken.json › page p1 › bubble p1-b1 › box › width: Bubble box goes past the right edge of the panel (x + width > 100)',
     ]);
   });
 
@@ -60,32 +61,32 @@ describe('content rules catch bad content', () => {
     ]);
   });
 
-  it('3: names the panel whose image is missing', () => {
-    const exists = (src: string) => src !== '/stories/test-story/p2-bottom.webp';
+  it('3: names the page whose image is missing', () => {
+    const exists = (src: string) => src !== '/stories/test-story/page-2.webp';
     expect(checkImages([validStory], exists)).toEqual([
-      'test-story › page p2 › bottom panel: image /stories/test-story/p2-bottom.webp not found under public/',
+      'test-story › page p2: image /stories/test-story/page-2.webp not found under public/',
     ]);
   });
 
-  it('4: names the bubble whose box leaves the panel', () => {
+  it('4: names the bubble whose box leaves the page', () => {
     const story = variant((s) => Object.assign(firstBubble(s).box, { x: 90, width: 20, y: -1 }));
     expect(checkBoxes([story])).toEqual([
-      'test-story › page p1 › top panel › bubble p1-top-1: box.y is -1, must be within 0–100',
-      'test-story › page p1 › top panel › bubble p1-top-1: box goes past the right edge (x 90 + width 20 > 100)',
+      'test-story › page p1 › bubble p1-b1: box.y is -1, must be within 0–100',
+      'test-story › page p1 › bubble p1-b1: box goes past the right edge (x 90 + width 20 > 100)',
     ]);
   });
 
   it('5: rejects a repeated bubble id', () => {
-    const story = variant((s) => (s.pages[1]!.panels[1].bubbles[0]!.id = 'p1-top-1'));
+    const story = variant((s) => (s.pages[1]!.bubbles[1]!.id = 'p1-b1'));
     expect(checkBubbleIds([story])).toEqual([
-      'test-story › bubble id p1-top-1 is used more than once',
+      'test-story › bubble id p1-b1 is used more than once',
     ]);
   });
 
   it('6: names the bubble that overflows maxChars with a 12-letter name', () => {
     const story = variant((s) => (firstBubble(s).maxChars = 20));
     expect(checkBubbleLengths([story])).toEqual([
-      'test-story › page p1 › top panel › bubble p1-top-1: text is 21 characters with a 12-letter name, over maxChars 20',
+      'test-story › page p1 › bubble p1-b1: text is 21 characters with a 12-letter name, over maxChars 20',
     ]);
   });
 
@@ -106,8 +107,15 @@ describe('content rules catch bad content', () => {
       s.quiz.questions[0]!.options[1] = 'A {{name} rock';
     });
     expect(checkTokens([story])).toEqual([
-      'test-story › page p1 › top panel › bubble p1-top-1 › text: "Hi {{friend}}!" has a token other than {{name}} or a stray brace',
+      'test-story › page p1 › bubble p1-b1 › text: "Hi {{friend}}!" has a token other than {{name}} or a stray brace',
       'test-story › quiz › question q1 › option 2: "A {{name} rock" has a token other than {{name}} or a stray brace',
+    ]);
+  });
+
+  it('9: names a page whose size differs from the first page', () => {
+    const story = variant((s) => (s.pages[1]!.image.height = 1000));
+    expect(checkPageSizes([story])).toEqual([
+      'test-story › page p2: image is 900 × 1000, but page p1 is 900 × 1200',
     ]);
   });
 
@@ -122,6 +130,7 @@ describe('content rules catch bad content', () => {
       ...checkBubbleLengths(stories),
       ...checkQuiz(stories),
       ...checkTokens(stories),
+      ...checkPageSizes(stories),
     ]).toEqual([]);
   });
 });
@@ -140,11 +149,12 @@ describe('story content', () => {
       '3. every image exists under public/',
       () => checkImages(stories, (src) => publicFiles.has(src)),
     ],
-    ['4. every bubble box stays inside its panel', () => checkBoxes(stories)],
+    ['4. every bubble box stays inside its page', () => checkBoxes(stories)],
     ['5. bubble ids are unique within a story', () => checkBubbleIds(stories)],
     ['6. every bubble fits maxChars with a 12-letter name', () => checkBubbleLengths(stories)],
     ['7. every quiz has 3 questions with valid answers', () => checkQuiz(stories)],
     ['8. only the {{name}} token is used', () => checkTokens(stories)],
+    ['9. every page of a story has the same size', () => checkPageSizes(stories)],
   ])('rule %s', (_, check) => {
     expect(check()).toEqual([]);
   });

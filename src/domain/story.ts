@@ -36,23 +36,27 @@ export const BubbleBoxSchema = z
 
 const MAX_CHARS_ERROR = 'maxChars must be a positive whole number';
 
+/**
+ * How bubble text meets the art:
+ * - `inside`: the art has an empty drawn bubble; the text sits inside it.
+ * - `cover`: the art has dialogue printed in it; a white patch hides it and the text goes on top.
+ * - `caption`: a rectangular narration box over the art.
+ */
+export const BubbleModeSchema = z.enum(['inside', 'cover', 'caption']);
+
 export const SpeechBubbleSchema = z.strictObject({
   id: nonBlank('Bubble id'),
+  mode: BubbleModeSchema,
   box: BubbleBoxSchema,
   text: nonBlank('Bubble text'),
   maxChars: z.number().int({ error: MAX_CHARS_ERROR }).positive({ error: MAX_CHARS_ERROR }),
 });
 
-export const PanelSchema = z.strictObject({
-  image: ImageAssetSchema,
-  bubbles: z.array(SpeechBubbleSchema),
-});
-
+/** One full comic page: a single image (panels are drawn into it) with bubbles placed on it. */
 export const PageSchema = z.strictObject({
   id: nonBlank('Page id'),
-  panels: z.tuple([PanelSchema, PanelSchema], {
-    error: 'A page needs exactly 2 panels (top and bottom)',
-  }),
+  image: ImageAssetSchema,
+  bubbles: z.array(SpeechBubbleSchema),
 });
 
 export const QuizQuestionSchema = z
@@ -90,6 +94,7 @@ export const StorySchema = z.strictObject({
     error: 'Story id must be a URL slug like "moon-garden"',
   }),
   title: nonBlank('Title'),
+  description: nonBlank('Description'),
   ageRange: AgeRangeSchema,
   skills: z.array(SkillSchema).min(1, { error: 'A story needs at least one skill' }),
   cover: ImageAssetSchema,
@@ -100,8 +105,8 @@ export const StorySchema = z.strictObject({
 export type Skill = z.infer<typeof SkillSchema>;
 export type ImageAsset = z.infer<typeof ImageAssetSchema>;
 export type BubbleBox = z.infer<typeof BubbleBoxSchema>;
+export type BubbleMode = z.infer<typeof BubbleModeSchema>;
 export type SpeechBubble = z.infer<typeof SpeechBubbleSchema>;
-export type Panel = z.infer<typeof PanelSchema>;
 export type Page = z.infer<typeof PageSchema>;
 export type QuizQuestion = z.infer<typeof QuizQuestionSchema>;
 export type Quiz = z.infer<typeof QuizSchema>;

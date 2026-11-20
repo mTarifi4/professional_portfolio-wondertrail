@@ -5,6 +5,7 @@ import { BubbleText } from './BubbleText';
 
 const bubble: SpeechBubble = {
   id: 'p1-top-1',
+  mode: 'inside',
   box: { x: 12.5, y: 8, width: 40, height: 22 },
   text: 'Hello, Ava!',
   maxChars: 30,

@@ -1,7 +1,13 @@
 import { mkdir, readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
 import sharp from 'sharp';
-import { StorySchema, type BubbleBox, type ImageAsset, type Story } from '../src/domain/story.ts';
+import {
+  StorySchema,
+  type BubbleBox,
+  type ImageAsset,
+  type Page,
+  type Story,
+} from '../src/domain/story.ts';
 import { WEBP_QUALITY } from './lib/story-art.ts';
 
 const root = path.resolve(import.meta.dirname, '..');
@@ -33,14 +39,14 @@ function wrapWords(text: string, lineLength: number): string[] {
   return lines;
 }
 
-function bubbleRect(box: BubbleBox, size: number): string {
-  const toPx = (percent: number) => (Math.min(100, Math.max(0, percent)) / 100) * size;
-  const left = toPx(box.x - BUBBLE_PADDING);
-  const top = toPx(box.y - BUBBLE_PADDING);
-  const width = toPx(box.x + box.width + BUBBLE_PADDING) - left;
-  const height = toPx(box.y + box.height + BUBBLE_PADDING) - top;
-  return `<rect x="${left}" y="${top}" width="${width}" height="${height}" rx="48"
-    fill="#ffffff" stroke="${INK}" stroke-width="6" />`;
+function bubbleRect(box: BubbleBox, image: ImageAsset): string {
+  const clamp = (percent: number) => Math.min(100, Math.max(0, percent)) / 100;
+  const left = clamp(box.x - BUBBLE_PADDING) * image.width;
+  const top = clamp(box.y - BUBBLE_PADDING) * image.height;
+  const width = clamp(box.x + box.width + BUBBLE_PADDING) * image.width - left;
+  const height = clamp(box.y + box.height + BUBBLE_PADDING) * image.height - top;
+  return `<rect x="${left}" y="${top}" width="${width}" height="${height}" rx="36"
+    fill="#ffffff" stroke="${INK}" stroke-width="5" />`;
 }
 
 function svgImage(image: ImageAsset, body: string): Buffer {
@@ -55,24 +61,27 @@ function svgImage(image: ImageAsset, body: string): Buffer {
 
 function coverSvg(story: Story): Buffer {
   const { width, height } = story.cover;
+  // Font sizes follow the image width so any cover size gets the same layout.
+  const titleSize = Math.round(width * 0.1);
+  const labelSize = Math.round(width * 0.045);
   const titleLines = wrapWords(story.title, TITLE_LINE_LENGTH)
     .map(
-      (line, i) => `<text x="${width / 2}" y="${height * 0.3 + i * 130}" font-size="110"
-      font-weight="bold">${escapeXml(line)}</text>`,
+      (line, i) => `<text x="${width / 2}" y="${height * 0.3 + i * titleSize * 1.2}"
+      font-size="${titleSize}" font-weight="bold">${escapeXml(line)}</text>`,
     )
     .join('');
-  const label = `<text x="${width / 2}" y="${height * 0.92}" font-size="48">${escapeXml(
+  const label = `<text x="${width / 2}" y="${height * 0.92}" font-size="${labelSize}">${escapeXml(
     `${story.id} · cover`,
   )}</text>`;
   return svgImage(story.cover, titleLines + label);
 }
 
-function panelSvg(storyId: string, label: string, image: ImageAsset, boxes: BubbleBox[]): Buffer {
-  const bubbles = boxes.map((box) => bubbleRect(box, image.width)).join('');
-  const text = `<text x="${image.width / 2}" y="${image.height * 0.9}" font-size="56">${escapeXml(
-    `${storyId} · ${label}`,
-  )}</text>`;
-  return svgImage(image, bubbles + text);
+function pageSvg(storyId: string, page: Page): Buffer {
+  const { image } = page;
+  const bubbles = page.bubbles.map((bubble) => bubbleRect(bubble.box, image)).join('');
+  const label = `<text x="${image.width / 2}" y="${image.height * 0.95}"
+    font-size="${Math.round(image.width * 0.05)}">${escapeXml(`${storyId} · ${page.id}`)}</text>`;
+  return svgImage(image, bubbles + label);
 }
 
 async function writeWebp(image: ImageAsset, svg: Buffer): Promise<void> {
@@ -85,17 +94,7 @@ async function writeWebp(image: ImageAsset, svg: Buffer): Promise<void> {
 async function makePlaceholderArt(story: Story): Promise<void> {
   await writeWebp(story.cover, coverSvg(story));
   for (const page of story.pages) {
-    const [top, bottom] = page.panels;
-    for (const [position, panel] of [
-      ['top', top],
-      ['bottom', bottom],
-    ] as const) {
-      const boxes = panel.bubbles.map((bubble) => bubble.box);
-      await writeWebp(
-        panel.image,
-        panelSvg(story.id, `${page.id} ${position}`, panel.image, boxes),
-      );
-    }
+    await writeWebp(page.image, pageSvg(story.id, page));
   }
 }
 

@@ -15,12 +15,15 @@
   user-select: none;
 }
 
-/* A square spread: as large as fits beside the two side controls. */
+/* Two pages side by side (--page-ratio is page width / height): as large as fits the stage. */
 .book {
   position: relative;
   flex: none;
-  width: min(100cqh - 2 * var(--gap), 100cqw - 2 * var(--control-size) - 4 * var(--gap));
-  aspect-ratio: 1 / 1;
+  width: min(
+    (100cqh - 2 * var(--gap)) * 2 * var(--page-ratio),
+    100cqw - 2 * var(--control-size) - 4 * var(--gap)
+  );
+  aspect-ratio: calc(2 * var(--page-ratio));
   perspective: 3000px;
   transition: transform var(--turn-duration) ease-in-out;
 }

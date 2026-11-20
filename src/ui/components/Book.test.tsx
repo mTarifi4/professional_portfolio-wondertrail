@@ -46,7 +46,7 @@ describe('Book', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Next page' }));
     finishTurn();
     expect(status()).toHaveTextContent('Pages 1 and 2 of 3');
-    expect(screen.getByRole('img', { name: 'Test panel p2 bottom' })).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: 'Test page page-2' })).toBeInTheDocument();
   });
 
   it('turns with the arrow keys', async () => {

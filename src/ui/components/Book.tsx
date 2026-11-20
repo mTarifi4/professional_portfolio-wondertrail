@@ -5,6 +5,7 @@ import {
   useRef,
   useState,
   type AnimationEvent,
+  type CSSProperties,
   type PointerEvent,
   type ReactNode,
 } from 'react';
@@ -48,10 +49,10 @@ function toViews(pages: readonly Page[]): Views {
   ];
 }
 
-function panelImages(view: View | undefined): string[] {
+function pageImages(view: View | undefined): string[] {
   if (!view) return [];
   return [view.left, view.right].flatMap((face) =>
-    face.kind === 'page' && face.page ? face.page.panels.map((panel) => panel.image.src) : [],
+    face.kind === 'page' && face.page ? [face.page.image.src] : [],
   );
 }
 
@@ -81,7 +82,7 @@ export function Book({ story, onFinish }: BookProps) {
   const swipeStartX = useRef<number | null>(null);
 
   const coverLoaded = usePreloadImages([story.cover.src]);
-  usePreloadImages(panelImages(views[index + 1]));
+  usePreloadImages(pageImages(views[index + 1]));
 
   const lastIndex = views.length - 1;
   const atEnd = index === lastIndex && !turn;
@@ -147,6 +148,9 @@ export function Book({ story, onFinish }: BookProps) {
   const earlier = views[turn ? Math.min(turn.from, turn.to) : index] ?? views[0];
   const later = views[turn ? Math.max(turn.from, turn.to) : index] ?? views[0];
   const closed = (turn ? turn.to : index) === 0;
+  // Every page of a story has the same size (content rule 9), so the first page sets the spread shape.
+  const { width, height } = story.pages[0]?.image ?? story.cover;
+  const pageRatio = width / height;
   const paper = (face: Face) => (face.kind === 'empty' ? '' : styles.paper);
 
   return (
@@ -161,7 +165,10 @@ export function Book({ story, onFinish }: BookProps) {
         ‹
       </button>
 
-      <div className={closed ? `${styles.book} ${styles.closed}` : styles.book}>
+      <div
+        className={closed ? `${styles.book} ${styles.closed}` : styles.book}
+        style={{ '--page-ratio': pageRatio } as CSSProperties}
+      >
         <div className={`${styles.slot} ${styles.left} ${paper(earlier.left)}`}>
           {renderFace(earlier.left)}
         </div>

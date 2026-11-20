@@ -20,7 +20,7 @@ const routes = (
     </Route>
   </>
 );
-const profile = { name: 'Ava', age: 7 };
+const profile = { name: 'Ava', age: 7, avatarId: 'red-panda' };
 const [story, otherStory] = stories;
 const result = { answers: [0, 1, 0], score: 2, total: 3 };
 

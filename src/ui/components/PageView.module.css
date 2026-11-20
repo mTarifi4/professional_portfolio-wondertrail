@@ -1,7 +1,22 @@
+/* Bubble text uses cqw units, so the page is the container it scales with. */
 .page {
-  display: flex;
-  flex-direction: column;
+  position: relative;
   width: 100%;
-  aspect-ratio: 1 / 2;
+  container-type: inline-size;
+  overflow: hidden;
+  background: var(--color-surface);
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+}
+
+.blank {
+  width: 100%;
+  height: 100%;
   background: var(--color-surface);
 }

@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { useNavigate } from 'react-router';
+import { avatars } from '../../content/avatars';
 import { MAX_AGE, MIN_AGE, NAME_MAX_LENGTH, validateAge, validateName } from '../../domain/profile';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { useProfile } from '../profile/useProfile';
@@ -31,7 +32,7 @@ export function WelcomeScreen() {
       });
       return;
     }
-    setProfile({ name: nameResult.value, age: ageResult.value });
+    setProfile({ name: nameResult.value, age: ageResult.value, avatarId: avatars[0].id });
     navigate('/shelf');
   }
 

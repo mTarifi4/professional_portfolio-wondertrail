@@ -25,31 +25,31 @@ function highlightedBook() {
 
 describe('BookshelfScreen', () => {
   it('greets the child by name and shows every book', () => {
-    renderAt('/shelf', routes, { profile: { name: 'Ava', age: 7 } });
+    renderAt('/shelf', routes, { profile: { name: 'Ava', age: 7, avatarId: 'red-panda' } });
     expect(screen.getByRole('heading', { name: 'Hi Ava!' })).toBeInTheDocument();
     expect(screen.getAllByRole('listitem')).toHaveLength(2);
     expect(document.title).toBe('Pick a book · StoryBook');
   });
 
   it('highlights the younger book for a 7-year-old', () => {
-    renderAt('/shelf', routes, { profile: { name: 'Ava', age: 7 } });
+    renderAt('/shelf', routes, { profile: { name: 'Ava', age: 7, avatarId: 'red-panda' } });
     expect(screen.getAllByText('Just right for you')).toHaveLength(1);
     expect(highlightedBook()).toHaveTextContent(youngerBook!.title);
   });
 
   it('highlights the older book for a 10-year-old', () => {
-    renderAt('/shelf', routes, { profile: { name: 'Ava', age: 10 } });
+    renderAt('/shelf', routes, { profile: { name: 'Ava', age: 10, avatarId: 'red-panda' } });
     expect(highlightedBook()).toHaveTextContent(olderBook!.title);
   });
 
   it('opens any book, highlighted or not', async () => {
-    renderAt('/shelf', routes, { profile: { name: 'Ava', age: 7 } });
+    renderAt('/shelf', routes, { profile: { name: 'Ava', age: 7, avatarId: 'red-panda' } });
     await userEvent.click(screen.getByRole('button', { name: new RegExp(olderBook!.title) }));
     expect(screen.getByTestId('location')).toHaveTextContent(`/read/${olderBook!.id}`);
   });
 
   it('starts over by clearing the profile', async () => {
-    renderAt('/shelf', routes, { profile: { name: 'Ava', age: 7 } });
+    renderAt('/shelf', routes, { profile: { name: 'Ava', age: 7, avatarId: 'red-panda' } });
     await userEvent.click(screen.getByRole('button', { name: 'Not you? Start over' }));
     expect(screen.getByText('Welcome')).toBeInTheDocument();
     expect(sessionStorage.getItem(PROFILE_STORAGE_KEY)).toBeNull();

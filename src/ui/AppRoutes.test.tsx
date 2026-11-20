@@ -34,12 +34,12 @@ describe('AppRoutes', () => {
   );
 
   it('shows the bookshelf with a profile', () => {
-    renderRoutesAt('/shelf', { name: 'Ava', age: 7 });
+    renderRoutesAt('/shelf', { name: 'Ava', age: 7, avatarId: 'red-panda' });
     expect(screen.getByRole('heading', { name: 'Hi Ava!' })).toBeInTheDocument();
   });
 
   it('sends an unknown route to the welcome screen', () => {
-    renderRoutesAt('/nowhere', { name: 'Ava', age: 7 });
+    renderRoutesAt('/nowhere', { name: 'Ava', age: 7, avatarId: 'red-panda' });
     expect(welcomeHeading()).toBeInTheDocument();
   });
 });

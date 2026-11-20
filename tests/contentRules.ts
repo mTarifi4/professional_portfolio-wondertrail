@@ -1,5 +1,5 @@
 import { NAME_TOKEN, WORST_CASE_NAME, personalize } from '../src/domain/personalize';
-import { StorySchema, type Panel, type SpeechBubble, type Story } from '../src/domain/story';
+import { StorySchema, type SpeechBubble, type Story } from '../src/domain/story';
 
 /** The age bands the bookshelf offers. Each needs exactly one story. */
 export const AGE_RANGES = [
@@ -22,13 +22,12 @@ function idOf(item: unknown): unknown {
 
 const ITEM_LABELS: Record<string, (index: number, item: unknown) => string> = {
   pages: (index, item) => `page ${String(idOf(item) ?? index + 1)}`,
-  panels: (index) => (index === 0 ? 'top panel' : 'bottom panel'),
   bubbles: (index, item) => `bubble ${String(idOf(item) ?? index + 1)}`,
   questions: (index, item) => `question ${String(idOf(item) ?? index + 1)}`,
   options: (index) => `option ${index + 1}`,
 };
 
-/** Turns a data path like `pages.0.panels.0.bubbles.1.box` into "page p1 › top panel › bubble p1-top-2 › box". */
+/** Turns a data path like `pages.0.bubbles.1.box` into "page p1 › bubble p1-b2 › box". */
 export function describePath(data: unknown, path: readonly PropertyKey[]): string {
   const parts: string[] = [];
   let node = data;
@@ -45,29 +44,17 @@ export function describePath(data: unknown, path: readonly PropertyKey[]): strin
   return parts.join(' › ');
 }
 
-interface PlacedPanel {
-  where: string;
-  panel: Panel;
-}
-
 interface PlacedBubble {
   where: string;
   bubble: SpeechBubble;
 }
 
-function panelsOf(story: Story): PlacedPanel[] {
-  return story.pages.flatMap((page) => {
-    const [top, bottom] = page.panels;
-    return [
-      { where: `${story.id} › page ${page.id} › top panel`, panel: top },
-      { where: `${story.id} › page ${page.id} › bottom panel`, panel: bottom },
-    ];
-  });
-}
-
 function bubblesOf(story: Story): PlacedBubble[] {
-  return panelsOf(story).flatMap(({ where, panel }) =>
-    panel.bubbles.map((bubble) => ({ where: `${where} › bubble ${bubble.id}`, bubble })),
+  return story.pages.flatMap((page) =>
+    page.bubbles.map((bubble) => ({
+      where: `${story.id} › page ${page.id} › bubble ${bubble.id}`,
+      bubble,
+    })),
   );
 }
 
@@ -128,14 +115,17 @@ export function checkImages(stories: readonly Story[], exists: (src: string) => 
   return stories.flatMap((story) =>
     [
       { where: `${story.id} › cover`, src: story.cover.src },
-      ...panelsOf(story).map(({ where, panel }) => ({ where, src: panel.image.src })),
+      ...story.pages.map((page) => ({
+        where: `${story.id} › page ${page.id}`,
+        src: page.image.src,
+      })),
     ]
       .filter(({ src }) => !exists(src))
       .map(({ where, src }) => `${where}: image ${src} not found under public/`),
   );
 }
 
-/** Rule 4: every bubble box stays inside the panel. */
+/** Rule 4: every bubble box stays inside its page. */
 export function checkBoxes(stories: readonly Story[]): string[] {
   return stories.flatMap((story) =>
     bubblesOf(story).flatMap(({ where, bubble: { box } }) => {
@@ -229,4 +219,19 @@ export function checkTokens(stories: readonly Story[]): string[] {
           `${story.id} › ${describePath(story, path)}: "${text}" has a token other than ${NAME_TOKEN} or a stray brace`,
       ),
   );
+}
+
+/** Rule 9: every page of a story has the same pixel size, so the two halves of a spread line up. */
+export function checkPageSizes(stories: readonly Story[]): string[] {
+  return stories.flatMap((story) => {
+    const [first, ...rest] = story.pages;
+    if (!first) return [];
+    const { width, height } = first.image;
+    return rest
+      .filter((page) => page.image.width !== width || page.image.height !== height)
+      .map(
+        (page) =>
+          `${story.id} › page ${page.id}: image is ${page.image.width} × ${page.image.height}, but page ${first.id} is ${width} × ${height}`,
+      );
+  });
 }

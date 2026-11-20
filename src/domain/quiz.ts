@@ -18,7 +18,7 @@ export const SKILL_LABELS: Record<Skill, string> = {
   literacy: 'Reading',
   vocabulary: 'New words',
   sel: 'Feelings & friends',
-  stem: 'Science & maths',
+  stem: 'Science & numbers',
 };
 
 export function isCorrect(question: QuizQuestion, answerIndex: number): boolean {

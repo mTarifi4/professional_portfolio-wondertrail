@@ -54,7 +54,7 @@ Only some of these exist until their prompt has run. Never call a script that do
   screen → components.
 - State: the profile is a React context backed by `sessionStorage` key `storybook.profile`. The quiz passes its
   `QuizResult` to results via router state. Nothing else is persisted.
-- URL flags: `?debug=1` outlines bubble boxes and uses `WORST_CASE_NAME`. `?playground=panels|book` renders M8/M9
+- URL flags: `?debug=1` outlines bubble boxes and uses `WORST_CASE_NAME`. `?playground=pages|book` renders M8/M9
   outside the app flow, in dev builds only; it must never ship in production.
 - The page flip is our own CSS 3D turn (prompt 04 decision); `react-pageflip` is not used. React is on 18.3.
 

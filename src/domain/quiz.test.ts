@@ -61,7 +61,7 @@ describe('SKILL_LABELS', () => {
       literacy: 'Reading',
       vocabulary: 'New words',
       sel: 'Feelings & friends',
-      stem: 'Science & maths',
+      stem: 'Science & numbers',
     });
   });
 });

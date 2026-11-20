@@ -1,6 +1,7 @@
 {
   "id": "placeholder-older",
   "title": "The Clockwork Lighthouse",
+  "description": "A storm is coming, and only you can fix the lighthouse lamp in time.",
   "ageRange": {
     "min": 9,
     "max": 12
@@ -9,147 +10,112 @@
   "cover": {
     "src": "/stories/placeholder-older/cover.webp",
     "alt": "Placeholder cover for The Clockwork Lighthouse",
-    "width": 1024,
-    "height": 2048
+    "width": 768,
+    "height": 1024
   },
   "pages": [
     {
       "id": "p1",
-      "panels": [
+      "image": {
+        "src": "/stories/placeholder-older/page-1.webp",
+        "alt": "Placeholder: a dark lighthouse on a cliff / ships sail towards rocks as clouds gather",
+        "width": 768,
+        "height": 1024
+      },
+      "bubbles": [
         {
-          "image": {
-            "src": "/stories/placeholder-older/p1-top.webp",
-            "alt": "Placeholder: a dark lighthouse on a cliff",
-            "width": 1024,
-            "height": 1024
+          "id": "p1-b1",
+          "mode": "inside",
+          "box": {
+            "x": 8,
+            "y": 3.0,
+            "width": 52,
+            "height": 11.0
           },
-          "bubbles": [
-            {
-              "id": "p1-top-1",
-              "box": {
-                "x": 8,
-                "y": 6,
-                "width": 52,
-                "height": 22
-              },
-              "text": "{{name}}, the lighthouse lamp has gone dark!",
-              "maxChars": 56
-            }
-          ]
+          "text": "{{name}}, the lighthouse lamp has gone dark!",
+          "maxChars": 56
         },
         {
-          "image": {
-            "src": "/stories/placeholder-older/p1-bottom.webp",
-            "alt": "Placeholder: ships sail towards rocks as clouds gather",
-            "width": 1024,
-            "height": 1024
+          "id": "p1-b2",
+          "mode": "inside",
+          "box": {
+            "x": 6,
+            "y": 53.0,
+            "width": 60,
+            "height": 15.0
           },
-          "bubbles": [
-            {
-              "id": "p1-bottom-1",
-              "box": {
-                "x": 6,
-                "y": 6,
-                "width": 60,
-                "height": 30
-              },
-              "text": "Ships can’t see the rocks without it. We have to fix it before the storm arrives.",
-              "maxChars": 94
-            }
-          ]
+          "text": "Ships can’t see the rocks without it. We have to fix it before the storm arrives.",
+          "maxChars": 94
         }
       ]
     },
     {
       "id": "p2",
-      "panels": [
+      "image": {
+        "src": "/stories/placeholder-older/page-2.webp",
+        "alt": "Placeholder: sand-filled gears inside the lamp room / hands brushing sand from a gear",
+        "width": 768,
+        "height": 1024
+      },
+      "bubbles": [
         {
-          "image": {
-            "src": "/stories/placeholder-older/p2-top.webp",
-            "alt": "Placeholder: sand-filled gears inside the lamp room",
-            "width": 1024,
-            "height": 1024
+          "id": "p2-b1",
+          "mode": "inside",
+          "box": {
+            "x": 6,
+            "y": 3.0,
+            "width": 44,
+            "height": 10.0
           },
-          "bubbles": [
-            {
-              "id": "p2-top-1",
-              "box": {
-                "x": 6,
-                "y": 6,
-                "width": 44,
-                "height": 20
-              },
-              "text": "The gears are jammed with sand.",
-              "maxChars": 36
-            },
-            {
-              "id": "p2-top-2",
-              "box": {
-                "x": 50,
-                "y": 36,
-                "width": 44,
-                "height": 22
-              },
-              "text": "Let’s clean each one carefully, {{name}}.",
-              "maxChars": 52
-            }
-          ]
+          "text": "The gears are jammed with sand.",
+          "maxChars": 36
         },
         {
-          "image": {
-            "src": "/stories/placeholder-older/p2-bottom.webp",
-            "alt": "Placeholder: hands brushing sand from a gear",
-            "width": 1024,
-            "height": 1024
+          "id": "p2-b2",
+          "mode": "inside",
+          "box": {
+            "x": 50,
+            "y": 18.0,
+            "width": 44,
+            "height": 11.0
           },
-          "bubbles": []
+          "text": "Let’s clean each one carefully, {{name}}.",
+          "maxChars": 52
         }
       ]
     },
     {
       "id": "p3",
-      "panels": [
+      "image": {
+        "src": "/stories/placeholder-older/page-3.webp",
+        "alt": "Placeholder: the lighthouse beam shines across the sea / ships reach the harbour safely",
+        "width": 768,
+        "height": 1024
+      },
+      "bubbles": [
         {
-          "image": {
-            "src": "/stories/placeholder-older/p3-top.webp",
-            "alt": "Placeholder: the lighthouse beam shines across the sea",
-            "width": 1024,
-            "height": 1024
+          "id": "p3-b1",
+          "mode": "inside",
+          "box": {
+            "x": 30,
+            "y": 4.0,
+            "width": 42,
+            "height": 8.0
           },
-          "bubbles": [
-            {
-              "id": "p3-top-1",
-              "box": {
-                "x": 30,
-                "y": 8,
-                "width": 42,
-                "height": 16
-              },
-              "text": "The beam is shining again!",
-              "maxChars": 30
-            }
-          ]
+          "text": "The beam is shining again!",
+          "maxChars": 30
         },
         {
-          "image": {
-            "src": "/stories/placeholder-older/p3-bottom.webp",
-            "alt": "Placeholder: ships reach the harbour safely",
-            "width": 1024,
-            "height": 1024
+          "id": "p3-b2",
+          "mode": "inside",
+          "box": {
+            "x": 8,
+            "y": 54.0,
+            "width": 60,
+            "height": 13.0
           },
-          "bubbles": [
-            {
-              "id": "p3-bottom-1",
-              "box": {
-                "x": 8,
-                "y": 8,
-                "width": 60,
-                "height": 26
-              },
-              "text": "Thanks to {{name}}, every ship will get home safely tonight.",
-              "maxChars": 74
-            }
-          ]
+          "text": "Thanks to {{name}}, every ship will get home safely tonight.",
+          "maxChars": 74
         }
       ]
     }

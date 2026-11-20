@@ -21,7 +21,7 @@ describe('RequireProfile', () => {
   });
 
   it('shows the route when there is a profile', () => {
-    renderAt('/shelf', routes, { profile: { name: 'Ava', age: 7 } });
+    renderAt('/shelf', routes, { profile: { name: 'Ava', age: 7, avatarId: 'red-panda' } });
     expect(screen.getByText('Shelf')).toBeInTheDocument();
   });
 });

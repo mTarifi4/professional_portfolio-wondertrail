@@ -1,5 +1,5 @@
 import type { ChildProfile } from './profile';
-import type { Panel, QuizQuestion, Story } from './story';
+import type { Page, QuizQuestion, Story } from './story';
 
 export const NAME_TOKEN = '{{name}}';
 
@@ -11,9 +11,9 @@ export function personalize(story: Story, child: Pick<ChildProfile, 'name'>): St
   // A replacer function, not a string, so `$` sequences in a name are never treated as patterns.
   const fill = (text: string) => text.replaceAll(NAME_TOKEN, () => child.name);
 
-  const fillPanel = (panel: Panel): Panel => ({
-    ...panel,
-    bubbles: panel.bubbles.map((bubble) => ({ ...bubble, text: fill(bubble.text) })),
+  const fillPage = (page: Page): Page => ({
+    ...page,
+    bubbles: page.bubbles.map((bubble) => ({ ...bubble, text: fill(bubble.text) })),
   });
 
   const fillQuestion = (question: QuizQuestion): QuizQuestion => ({
@@ -25,10 +25,7 @@ export function personalize(story: Story, child: Pick<ChildProfile, 'name'>): St
 
   return {
     ...story,
-    pages: story.pages.map((page) => {
-      const [top, bottom] = page.panels;
-      return { ...page, panels: [fillPanel(top), fillPanel(bottom)] };
-    }),
+    pages: story.pages.map(fillPage),
     quiz: { ...story.quiz, questions: story.quiz.questions.map(fillQuestion) },
   };
 }
