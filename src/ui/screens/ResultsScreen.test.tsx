@@ -55,7 +55,7 @@ describe('ResultsScreen', () => {
   });
 
   it.each([
-    ['no state, e.g. after a refresh', undefined],
+    ['no state, e.g. from a pasted link', undefined],
     ['a malformed result', { score: 'lots' }],
     ['a result for a different quiz length', { answers: [0, 0], score: 1, total: 2 }],
   ])('sends %s back to the quiz', (_, state) => {

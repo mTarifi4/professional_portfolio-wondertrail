@@ -15,7 +15,7 @@ export function ResultsScreen() {
   if (!story) {
     return <Navigate to="/shelf" replace />;
   }
-  // Router state is lost on refresh or a pasted link; the quiz is short, so just retake it.
+  // A pasted or bookmarked link has no router state (a refresh keeps it); the quiz is short, so retake it.
   const parsed = QuizResultSchema.safeParse(state);
   if (!parsed.success || parsed.data.total !== story.quiz.questions.length) {
     return <Navigate to={`/quiz/${story.id}`} replace />;
