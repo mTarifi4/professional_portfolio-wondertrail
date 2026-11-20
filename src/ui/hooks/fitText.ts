@@ -1,12 +1,13 @@
 /**
- * Bubble font sizes, in `cqw` (percent of the panel width). Because the unit scales with the panel,
- * a size that fits at one panel width fits at every width.
- * At a 1024 px panel, 5.5cqw ≈ 56 px and 2.5cqw ≈ 26 px; on a 450 px tablet panel ≈ 25 px and 11 px.
+ * Bubble font sizes, in `cqw` (percent of the page width). Because the unit scales with the page,
+ * a size that fits at one page width fits at every width.
+ * On a laptop spread each page is about 575 px wide: 4cqw ≈ 23 px and the 1.75cqw floor ≈ 10 px,
+ * which only the longest lines with a 12-letter name reach.
  */
 export const FIT_TEXT = {
-  max: 5.5,
-  min: 2.5,
-  step: 0.25,
+  max: 4,
+  min: 1.75,
+  step: 0.125,
 } as const;
 
 export interface FitState {

@@ -9,6 +9,7 @@
   --color-success: #2a9d8f;
   --color-error: #d62828;
   --color-highlight: #ffd166;
+  --color-caption: #fff2c6;
 
   --space-1: 4px;
   --space-2: 8px;
@@ -22,6 +23,7 @@
   --shadow: 0 4px 12px rgb(43 45 66 / 0.15);
   --touch-target: 56px;
   --font-family: 'Comic Neue', 'Comic Sans MS', cursive;
+  --font-comic: 'Comic Neue', 'Comic Sans MS', cursive;
 
   color-scheme: light;
   font-family: var(--font-family);

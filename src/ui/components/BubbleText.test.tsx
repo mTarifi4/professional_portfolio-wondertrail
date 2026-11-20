@@ -38,4 +38,14 @@ describe('BubbleText', () => {
     expect(screen.getByTestId('bubble-p1-top-1').className).toMatch(/debug/);
     expect(screen.getByText('p1-top-1')).toBeInTheDocument();
   });
+
+  it.each(['cover', 'caption'] as const)('styles a %s bubble', (mode) => {
+    render(<BubbleText bubble={{ ...bubble, mode }} />);
+    expect(screen.getByTestId('bubble-p1-top-1').className).toMatch(new RegExp(mode));
+  });
+
+  it('adds no backing to an inside bubble, whose shape is in the art', () => {
+    render(<BubbleText bubble={bubble} />);
+    expect(screen.getByTestId('bubble-p1-top-1').className).not.toMatch(/cover|caption/);
+  });
 });
