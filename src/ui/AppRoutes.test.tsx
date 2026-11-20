@@ -1,0 +1,45 @@
+import { render, screen } from '@testing-library/react';
+import { MemoryRouter } from 'react-router';
+import { afterEach, describe, expect, it } from 'vitest';
+import type { ChildProfile } from '../domain/profile';
+import { AppRoutes } from './AppRoutes';
+import { PROFILE_STORAGE_KEY, ProfileProvider } from './profile/ProfileProvider';
+
+function renderRoutesAt(path: string, profile?: ChildProfile) {
+  if (profile) {
+    sessionStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify(profile));
+  }
+  render(
+    <ProfileProvider>
+      <MemoryRouter initialEntries={[path]}>
+        <AppRoutes />
+      </MemoryRouter>
+    </ProfileProvider>,
+  );
+}
+
+const welcomeHeading = () => screen.queryByRole('heading', { level: 1, name: 'StoryBook' });
+
+describe('AppRoutes', () => {
+  afterEach(() => {
+    sessionStorage.clear();
+  });
+
+  it.each(['/shelf', '/read/placeholder-young', '/quiz/x', '/results/x'])(
+    'redirects %s to the welcome screen without a profile',
+    (path) => {
+      renderRoutesAt(path);
+      expect(welcomeHeading()).toBeInTheDocument();
+    },
+  );
+
+  it('shows the bookshelf with a profile', () => {
+    renderRoutesAt('/shelf', { name: 'Ava', age: 7 });
+    expect(screen.getByRole('heading', { name: 'Hi Ava!' })).toBeInTheDocument();
+  });
+
+  it('sends an unknown route to the welcome screen', () => {
+    renderRoutesAt('/nowhere', { name: 'Ava', age: 7 });
+    expect(welcomeHeading()).toBeInTheDocument();
+  });
+});
