@@ -7,9 +7,9 @@ Status values: `Not started` · `In progress` · `In review` · `Done`
 | Module | Name | Prompt | Status | PR | Notes |
 | --- | --- | --- | --- | --- | --- |
 | M14 | Deployment | 00-setup | In progress | | repo, CI and amplify.yml done; Amplify console steps pending |
-| M1 | Story schema | 01-domain | Not started | | |
-| M2 | Personalization | 01-domain | Not started | | |
-| M3 | Profile (domain part) | 01-domain | Not started | | |
+| M1 | Story schema | 01-domain | In review | #1 | Story id must be a URL slug; objects are strict (unknown keys rejected) |
+| M2 | Personalization | 01-domain | In review | #1 | |
+| M3 | Profile (domain part) | 01-domain | In review | #1 | Names also accept the curly apostrophe (’) that tablet keyboards type |
 | M13 | Asset script + placeholders | 02-content-pipeline | Not started | | |
 | M4 | Content loader | 02-content-pipeline | Not started | | |
 | M12 | Content tests | 02-content-pipeline | Not started | | |
