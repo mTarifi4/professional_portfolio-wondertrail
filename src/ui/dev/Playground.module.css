@@ -40,3 +40,14 @@
 .figure {
   margin: 0;
 }
+
+.bookPlayground {
+  display: flex;
+  flex-direction: column;
+  height: 100svh;
+}
+
+.bookArea {
+  flex: 1;
+  min-height: 0;
+}

@@ -1,0 +1,7 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  aspect-ratio: 1 / 2;
+  background: var(--color-surface);
+}
