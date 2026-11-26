@@ -54,7 +54,10 @@ export function ResultsScreen() {
         </div>
         <p className={styles.eyebrow}>The end… for now</p>
         <h1 className={styles.title}>
-          {readerName}, you got {result.score} of {result.total}!
+          {readerName}, you got{' '}
+          <span className={styles.score}>
+            {result.score} of {result.total}!
+          </span>
         </h1>
         <p className={styles.message}>{encouragement(result)}</p>
 

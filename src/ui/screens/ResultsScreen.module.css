@@ -65,6 +65,12 @@
   margin: 13px 0 0;
   font-size: clamp(34px, 4.5vw, 47px);
   letter-spacing: -2px;
+  text-wrap: balance;
+}
+
+/* Keeps the score together, so "3 of 3!" never breaks across lines. */
+.score {
+  white-space: nowrap;
 }
 
 .message {
