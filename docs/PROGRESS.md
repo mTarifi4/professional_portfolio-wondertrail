@@ -10,9 +10,9 @@ Status values: `Not started` · `In progress` · `In review` · `Done`
 | M1 | Story schema | 01-domain | In review | #1 | Story id must be a URL slug; objects are strict (unknown keys rejected) |
 | M2 | Personalization | 01-domain | In review | #1 | |
 | M3 | Profile (domain part) | 01-domain | In review | #1 | Names also accept the curly apostrophe (’) that tablet keyboards type |
-| M13 | Asset script + placeholders | 02-content-pipeline | Not started | | |
-| M4 | Content loader | 02-content-pipeline | Not started | | |
-| M12 | Content tests | 02-content-pipeline | Not started | | |
+| M13 | Asset script + placeholders | 02-content-pipeline | In review | #2 | Placeholder art draws bubbles from the story JSON's own boxes, so the two cannot drift |
+| M4 | Content loader | 02-content-pipeline | In review | #2 | Also exports `parseStoryFile` (used by its test) |
+| M12 | Content tests | 02-content-pipeline | In review | #2 | Rules live in `tests/contentRules.ts`; rule 8 also flags stray braces like `{{name}` |
 | M8 | Panel renderer | 03-panel-renderer | Not started | | |
 | M11 | Debug mode | 03-panel-renderer | Not started | | |
 | M9 | Book reader | 04-book-reader | Not started | | Page-flip decision recorded here |

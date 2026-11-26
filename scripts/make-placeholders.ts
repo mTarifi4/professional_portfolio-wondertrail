@@ -1,0 +1,110 @@
+import { mkdir, readdir, readFile } from 'node:fs/promises';
+import path from 'node:path';
+import sharp from 'sharp';
+import { StorySchema, type BubbleBox, type ImageAsset, type Story } from '../src/domain/story.ts';
+import { WEBP_QUALITY } from './lib/story-art.ts';
+
+const root = path.resolve(import.meta.dirname, '..');
+const contentDir = path.join(root, 'src', 'content');
+const publicDir = path.join(root, 'public');
+const PLACEHOLDER_FILE = /^placeholder-.+\.json$/;
+
+const BACKGROUND = '#d4d4d4';
+const INK = '#555555';
+// Bubble boxes in the JSON are the inner writable area; the drawn bubble is this many percent larger
+// on every side, like the margin inside a real hand-drawn bubble.
+const BUBBLE_PADDING = 2.5;
+const TITLE_LINE_LENGTH = 14;
+
+function escapeXml(text: string): string {
+  return text.replace(/[<>&'"]/g, (char) => `&#${char.charCodeAt(0)};`);
+}
+
+function wrapWords(text: string, lineLength: number): string[] {
+  const lines: string[] = [];
+  for (const word of text.split(' ')) {
+    const last = lines.at(-1);
+    if (last !== undefined && `${last} ${word}`.length <= lineLength) {
+      lines[lines.length - 1] = `${last} ${word}`;
+    } else {
+      lines.push(word);
+    }
+  }
+  return lines;
+}
+
+function bubbleRect(box: BubbleBox, size: number): string {
+  const toPx = (percent: number) => (Math.min(100, Math.max(0, percent)) / 100) * size;
+  const left = toPx(box.x - BUBBLE_PADDING);
+  const top = toPx(box.y - BUBBLE_PADDING);
+  const width = toPx(box.x + box.width + BUBBLE_PADDING) - left;
+  const height = toPx(box.y + box.height + BUBBLE_PADDING) - top;
+  return `<rect x="${left}" y="${top}" width="${width}" height="${height}" rx="48"
+    fill="#ffffff" stroke="${INK}" stroke-width="6" />`;
+}
+
+function svgImage(image: ImageAsset, body: string): Buffer {
+  const { width, height } = image;
+  return Buffer.from(
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}">
+      <rect width="100%" height="100%" fill="${BACKGROUND}" stroke="${INK}" stroke-width="12" />
+      <g font-family="Helvetica, Arial, sans-serif" fill="${INK}" text-anchor="middle">${body}</g>
+    </svg>`,
+  );
+}
+
+function coverSvg(story: Story): Buffer {
+  const { width, height } = story.cover;
+  const titleLines = wrapWords(story.title, TITLE_LINE_LENGTH)
+    .map(
+      (line, i) => `<text x="${width / 2}" y="${height * 0.3 + i * 130}" font-size="110"
+      font-weight="bold">${escapeXml(line)}</text>`,
+    )
+    .join('');
+  const label = `<text x="${width / 2}" y="${height * 0.92}" font-size="48">${escapeXml(
+    `${story.id} · cover`,
+  )}</text>`;
+  return svgImage(story.cover, titleLines + label);
+}
+
+function panelSvg(storyId: string, label: string, image: ImageAsset, boxes: BubbleBox[]): Buffer {
+  const bubbles = boxes.map((box) => bubbleRect(box, image.width)).join('');
+  const text = `<text x="${image.width / 2}" y="${image.height * 0.9}" font-size="56">${escapeXml(
+    `${storyId} · ${label}`,
+  )}</text>`;
+  return svgImage(image, bubbles + text);
+}
+
+async function writeWebp(image: ImageAsset, svg: Buffer): Promise<void> {
+  const outFile = path.join(publicDir, image.src);
+  await mkdir(path.dirname(outFile), { recursive: true });
+  await sharp(svg).webp({ quality: WEBP_QUALITY }).toFile(outFile);
+  console.log(path.relative(root, outFile));
+}
+
+async function makePlaceholderArt(story: Story): Promise<void> {
+  await writeWebp(story.cover, coverSvg(story));
+  for (const page of story.pages) {
+    const [top, bottom] = page.panels;
+    for (const [position, panel] of [
+      ['top', top],
+      ['bottom', bottom],
+    ] as const) {
+      const boxes = panel.bubbles.map((bubble) => bubble.box);
+      await writeWebp(
+        panel.image,
+        panelSvg(story.id, `${page.id} ${position}`, panel.image, boxes),
+      );
+    }
+  }
+}
+
+const files = (await readdir(contentDir)).filter((file) => PLACEHOLDER_FILE.test(file)).sort();
+if (files.length === 0) {
+  console.error(`No placeholder-*.json stories found in ${path.relative(root, contentDir)}`);
+  process.exit(1);
+}
+for (const file of files) {
+  const json: unknown = JSON.parse(await readFile(path.join(contentDir, file), 'utf8'));
+  await makePlaceholderArt(StorySchema.parse(json));
+}

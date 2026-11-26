@@ -14,7 +14,9 @@
     "typecheck": "tsc -b",
     "test": "vitest run",
     "test:watch": "vitest",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "assets": "tsx scripts/to-webp.ts",
+    "placeholders": "tsx scripts/make-placeholders.ts"
   },
   "dependencies": {
     "@fontsource/comic-neue": "^5.3.0",
