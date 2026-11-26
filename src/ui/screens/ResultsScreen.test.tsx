@@ -33,6 +33,7 @@ describe('ResultsScreen', () => {
     renderResults(result);
     expect(screen.getByRole('heading', { name: 'Ava, you got 2 of 3!' })).toBeInTheDocument();
     expect(screen.getByText('Great reading! You really paid attention.')).toBeInTheDocument();
+    expect(document.title).toBe('Your score · StoryBook');
   });
 
   it('lists the skills practiced', () => {

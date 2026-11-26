@@ -23,7 +23,18 @@ Status values: `Not started` · `In progress` · `In review` · `Done`
 | M10 | Quiz and results | 06-quiz-results | In review | #6 | A wrong answer's verdict names the right one, so it is not conveyed by colour alone |
 | M15 | Story content: ages 6–8 | 07-real-story | Not started | | Needs final art |
 | M15 | Story content: ages 9–12 | 07-real-story | Not started | | Needs final art |
-| — | Demo hardening | 08-demo-hardening | Not started | | |
+| — | Demo hardening | 08-demo-hardening | In review | #7 | Run with placeholder stories; see follow-ups below |
+
+## Follow-ups
+
+Open items from the prompt 08 audit and the build, in priority order.
+
+| Item | Why it is open |
+| --- | --- |
+| Real stories (prompt 07, both age ranges) | Needs final art in `art/<story-id>/` and text drafts in `docs/content/`. Also update `src/content/index.test.ts`, which names the placeholder ids. |
+| Amplify console steps (M14) | Manual by design: app, SPA rewrite, password, PR previews (START-HERE.md) |
+| Check on a real iPad in landscape | Skipped for the PC-first demo; swipe and the 3D turn are untested on a device |
+| Move focus to the new screen's heading on route change | Helps screen-reader users; low impact for the PC demo |
 
 ## Decisions log
 

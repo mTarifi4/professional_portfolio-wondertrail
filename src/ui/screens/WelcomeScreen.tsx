@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { useNavigate } from 'react-router';
 import { MAX_AGE, MIN_AGE, NAME_MAX_LENGTH, validateAge, validateName } from '../../domain/profile';
+import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { useProfile } from '../profile/useProfile';
 import styles from './WelcomeScreen.module.css';
 
@@ -17,6 +18,7 @@ export function WelcomeScreen() {
   const [name, setName] = useState(profile?.name ?? '');
   const [age, setAge] = useState<number | null>(profile?.age ?? null);
   const [errors, setErrors] = useState<FormErrors>({});
+  useDocumentTitle();
 
   function onSubmit(event: FormEvent) {
     event.preventDefault();
