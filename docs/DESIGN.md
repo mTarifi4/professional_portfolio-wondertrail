@@ -159,7 +159,7 @@ Once M1 and a placeholder story are merged, every other piece can be built again
 | M7 | Bookshelf | `src/ui/screens/BookshelfScreen.tsx`, `BookCover.tsx` | Lists `stories`; highlights the `ageRange` match; links to `/read/:id` | M3, M4 |
 | M8 | Panel renderer | `PanelView.tsx`, `BubbleText.tsx`, `useFitText.ts` | `<PanelView panel={Panel} debug?={boolean} />`: image + positioned, auto-fitting text | M1 |
 | M9 | Book reader | `src/ui/screens/ReaderScreen.tsx`, `Book.tsx`, `PageView.tsx`, `usePreloadImages.ts`, `usePersonalizedStory.ts` | `<Book story={Story} onFinish={() => void} />`: cover, spreads, page flip, preload. `usePersonalizedStory(id)` is shared with the quiz | M2, M4, M8 |
-| M10 | Quiz and results | `QuizScreen.tsx`, `QuestionCard.tsx`, `ResultsScreen.tsx` | Quiz emits `QuizResult { answers: number[]; score: number; total: number }` via router state to results | M2, M4 |
+| M10 | Quiz and results | `src/domain/quiz.ts`, `QuizScreen.tsx`, `QuestionCard.tsx`, `ResultsScreen.tsx` | Quiz emits `QuizResult { answers: number[]; score: number; total: number }` via router state to results, which validates it with `QuizResultSchema`. `quiz.ts` (pure): `isCorrect`, `scoreQuiz`, `skillsPracticed`, `encouragement`, `SKILL_LABELS` | M2, M4 |
 | M11 | Debug mode | `src/ui/hooks/useDebug.ts` | `useDebug(): boolean` from `?debug=1`; M8 outlines boxes; screens personalize with `WORST_CASE_NAME` | M2, M8 |
 | M12 | Content tests | `tests/content.test.ts` | Fails the build on any rule in section 8 | M1, M2, M4 |
 | M13 | Asset scripts | `scripts/to-webp.ts`, `scripts/make-placeholders.ts` | `npm run assets`, `npm run placeholders` | — |
