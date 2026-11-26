@@ -3,12 +3,12 @@ import { validStory } from '../domain/fixtures/validStory';
 import { getStory, parseStoryFile, stories } from './index';
 
 describe('content loader', () => {
-  it('loads both placeholder stories, youngest first', () => {
-    expect(stories.map((story) => story.id)).toEqual(['placeholder-young', 'placeholder-older']);
+  it('loads both stories, youngest first', () => {
+    expect(stories.map((story) => story.id)).toEqual(['cookie-crusader', 'quantum-maze']);
   });
 
   it('finds a story by id', () => {
-    expect(getStory('placeholder-older')?.title).toBe('The Clockwork Lighthouse');
+    expect(getStory('quantum-maze')?.title).toBe('Cookie Scout and the Quantum Maze');
   });
 
   it('returns undefined for an unknown id', () => {

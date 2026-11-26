@@ -14,7 +14,7 @@ function withChange(change: (story: Story) => void): Story {
 }
 
 function firstBubble(story: Story) {
-  return story.pages[0]!.panels[0].bubbles[0]!;
+  return story.pages[0]!.bubbles[0]!;
 }
 
 function firstQuestion(story: Story) {
@@ -30,6 +30,11 @@ describe('StorySchema', () => {
     it('rejects a story id that is not a URL slug', () => {
       const story = withChange((s) => (s.id = 'Moon Garden'));
       expect(issuesFor(story)).toContain('Story id must be a URL slug like "moon-garden"');
+    });
+
+    it('rejects a blank description', () => {
+      const story = withChange((s) => (s.description = ''));
+      expect(issuesFor(story)).toContain('Description must not be empty');
     });
 
     it('rejects a blank title', () => {
@@ -77,18 +82,27 @@ describe('StorySchema', () => {
     });
   });
 
-  describe('pages and panels', () => {
+  describe('pages', () => {
     it('rejects a story with no pages', () => {
       const story = withChange((s) => (s.pages = []));
       expect(issuesFor(story)).toContain('A story needs at least one page');
     });
 
-    it('rejects a page that does not have exactly 2 panels', () => {
-      const story = withChange((s) => {
-        const page = s.pages[0]!;
-        (page as { panels: unknown[] }).panels = [page.panels[0]];
-      });
-      expect(issuesFor(story)).toContain('A page needs exactly 2 panels (top and bottom)');
+    it('rejects a page image outside /stories/', () => {
+      const story = withChange((s) => (s.pages[0]!.image.src = '/art/page-1.webp'));
+      expect(issuesFor(story)).toContain('Image src must start with /stories/');
+    });
+  });
+
+  describe('bubble modes', () => {
+    it.each(['inside', 'cover', 'caption'] as const)('accepts %s', (mode) => {
+      const story = withChange((s) => (firstBubble(s).mode = mode));
+      expect(issuesFor(story)).toEqual([]);
+    });
+
+    it('rejects an unknown mode', () => {
+      const story = withChange((s) => ((firstBubble(s) as { mode: string }).mode = 'cloud'));
+      expect(issuesFor(story)).not.toHaveLength(0);
     });
   });
 

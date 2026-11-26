@@ -21,9 +21,10 @@ Status values: `Not started` · `In progress` · `In review` · `Done`
 | M6 | Welcome screen | 05-app-shell | In review | #5 | Age is 7 large radio tiles |
 | M7 | Bookshelf | 05-app-shell | In review | #5 | |
 | M10 | Quiz and results | 06-quiz-results | In review | #6 | A wrong answer's verdict names the right one, so it is not conveyed by colour alone |
-| M15 | Story content: ages 6–8 | 07-real-story | Not started | | Needs final art |
-| M15 | Story content: ages 9–12 | 07-real-story | Not started | | Needs final art |
+| M15 | Story content: ages 6–8 | 09-wondertrail | In review | #8 | Cookie Scout, art from Storybook-Studio; `cover` bubbles over printed dialogue |
+| M15 | Story content: ages 9–12 | 09-wondertrail | In review | #8 | Cookie Scout and the Quantum Maze, art from Storybook-Studio; `inside` bubbles |
 | — | Demo hardening | 08-demo-hardening | In review | #7 | Run with placeholder stories; see follow-ups below |
+| — | Match Storybook-Studio (WonderTrail) | 09-wondertrail | In review | #8 | Full-page art model, bubble modes, WonderTrail look, hero picker; changes M1, M3, M6–M10, M13 |
 
 ## Follow-ups
 
@@ -31,7 +32,7 @@ Open items from the prompt 08 audit and the build, in priority order.
 
 | Item | Why it is open |
 | --- | --- |
-| Real stories (prompt 07, both age ranges) | Needs final art in `art/<story-id>/` and text drafts in `docs/content/`. Also update `src/content/index.test.ts`, which names the placeholder ids. |
+| Eyeball every bubble of both real stories with `?debug=1` | Coordinates come from Studio and fit the 12-letter name by measurement; a human check of alignment is still due |
 | Amplify console steps (M14) | Manual by design: app, SPA rewrite, password, PR previews (START-HERE.md) |
 | Check on a real iPad in landscape | Skipped for the PC-first demo; swipe and the 3D turn are untested on a device |
 | Move focus to the new screen's heading on route change | Helps screen-reader users; low impact for the PC demo |
@@ -46,3 +47,8 @@ Open items from the prompt 08 audit and the build, in priority order.
 | 2026-10-30 | `@testing-library/dom` added as a dev dependency | Required peer of `@testing-library/react` 16 |
 | 2026-11-19 | iPad checks skipped for prompts 03–04; demo targets desktop PC first | Owner's call; tablet layout rules stay in DESIGN.md but are untested on a device |
 | 2026-11-19 | Page flip: own CSS 3D `rotateY` turn; `react-pageflip` not installed | Last release 2022, depends on unpinned `page-flip@latest`; own flip has no dependency, full control of sizing, keys and a11y, and does not block a React 19 upgrade. Decided without the iPad spike (PC-first demo) |
+| 2026-11-19 | Match Storybook-Studio: brand WonderTrail, its paper-and-violet look, its two stories and art | Owner's choice (full match). Kept our 3D page turn, URL routes, content rules and inline form errors |
+| 2026-11-19 | A page is one full image with bubbles; bubble `mode` is `inside`, `cover` or `caption` | All real art is full 3:4 pages with panels drawn in; Cookie Scout has dialogue printed in the art, so it needs `cover` patches |
+| 2026-11-19 | `@fontsource/nunito` added | Owner-approved; matches Studio, self-hosted (no Google Fonts call) |
+| 2026-11-19 | Profile gains `avatarId`; welcome has a hero picker | Owner-approved; matches Studio. Old saved profiles without it are ignored |
+| 2026-11-19 | Bubble font 4cqw → 1.75cqw floor | Full-page art makes bubbles smaller relative to the page; the longest Quantum Maze line needs the lower floor with a 12-letter name |

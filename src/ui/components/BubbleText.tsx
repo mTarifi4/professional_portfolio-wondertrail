@@ -8,7 +8,7 @@ interface BubbleTextProps {
   debug?: boolean;
 }
 
-/** Bubble text laid over the empty bubble drawn in the art, placed by percent of the panel. */
+/** Bubble text laid over the art, placed by percent of the page and styled by the bubble's mode. */
 export function BubbleText({ bubble, debug = false }: BubbleTextProps) {
   const textRef = useRef<HTMLParagraphElement>(null);
   useFitText(textRef, bubble.text);
@@ -16,7 +16,7 @@ export function BubbleText({ bubble, debug = false }: BubbleTextProps) {
 
   return (
     <div
-      className={debug ? `${styles.bubble} ${styles.debug}` : styles.bubble}
+      className={`${styles.bubble} ${styles[bubble.mode] ?? ''} ${debug ? styles.debug : ''}`}
       style={{ left: `${x}%`, top: `${y}%`, width: `${width}%`, height: `${height}%` }}
       data-testid={`bubble-${bubble.id}`}
     >

@@ -15,11 +15,11 @@ const result = personalize(frozenStory, { name: 'Ava' });
 
 describe('personalize', () => {
   it('replaces the token in bubble text', () => {
-    expect(result.pages[0]!.panels[0].bubbles[0]!.text).toBe("Hi, I'm Ava!");
+    expect(result.pages[0]!.bubbles[0]!.text).toBe("Hi, I'm Ava!");
   });
 
   it('replaces every token in a string', () => {
-    expect(result.pages[1]!.panels[0].bubbles[0]!.text).toBe('Ava, look! Ava found a seed.');
+    expect(result.pages[1]!.bubbles[0]!.text).toBe('Ava, look! Ava found a seed.');
   });
 
   it('replaces the token in quiz prompts, options and explanations', () => {
@@ -30,7 +30,7 @@ describe('personalize', () => {
   });
 
   it('leaves text without a token untouched', () => {
-    expect(result.pages[1]!.panels[1].bubbles[0]!.text).toBe('Wow!');
+    expect(result.pages[1]!.bubbles[1]!.text).toBe('Wow!');
     expect(result.title).toBe(validStory.title);
   });
 
@@ -45,7 +45,7 @@ describe('personalize', () => {
 
   it('inserts a name literally, even if it contains replacement patterns', () => {
     const story = personalize(validStory, { name: "$&$'" });
-    expect(story.pages[0]!.panels[0].bubbles[0]!.text).toBe("Hi, I'm $&$'!");
+    expect(story.pages[0]!.bubbles[0]!.text).toBe("Hi, I'm $&$'!");
   });
 
   it('exports the worst-case name as 12 wide letters', () => {

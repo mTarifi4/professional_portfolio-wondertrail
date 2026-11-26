@@ -1,0 +1,230 @@
+{
+  "id": "cookie-crusader",
+  "title": "Cookie Scout",
+  "description": "Join a masked kitchen hero to make chocolate cookies and learn safe baking steps.",
+  "ageRange": {
+    "min": 6,
+    "max": 8
+  },
+  "skills": ["literacy", "stem", "sel"],
+  "cover": {
+    "src": "/stories/cookie-crusader/cover.webp",
+    "alt": "A smiling red panda hero wearing a red cape and blue mask.",
+    "width": 896,
+    "height": 1200
+  },
+  "pages": [
+    {
+      "id": "p1",
+      "image": {
+        "src": "/stories/cookie-crusader/page-1.webp",
+        "alt": "A masked red panda hero prepares a cookie mission and checks the ingredients.",
+        "width": 896,
+        "height": 1200
+      },
+      "bubbles": [
+        {
+          "id": "cookie-p1-b1",
+          "mode": "cover",
+          "box": {
+            "x": 7.5,
+            "y": 5.6,
+            "width": 29.8,
+            "height": 15.3
+          },
+          "text": "Emergency, {{name}}! The Realm needs chocolate cookies. First rule: wash your hands!",
+          "maxChars": 102
+        },
+        {
+          "id": "cookie-p1-b2",
+          "mode": "cover",
+          "box": {
+            "x": 8,
+            "y": 52.9,
+            "width": 37.5,
+            "height": 9.7
+          },
+          "text": "Gear ready! Butter, sugar, flour, baking soda, vanilla, eggs, and chocolate gems!",
+          "maxChars": 94
+        }
+      ]
+    },
+    {
+      "id": "p2",
+      "image": {
+        "src": "/stories/cookie-crusader/page-2.webp",
+        "alt": "A grown-up shows the hero the oven controls, then the team mixes cookie dough.",
+        "width": 896,
+        "height": 1200
+      },
+      "bubbles": [
+        {
+          "id": "cookie-p2-b1",
+          "mode": "cover",
+          "box": {
+            "x": 7.6,
+            "y": 5.9,
+            "width": 32.8,
+            "height": 12.5
+          },
+          "text": "Set the oven to 375°F (190°C). Ask a grown-up before using it!",
+          "maxChars": 72
+        },
+        {
+          "id": "cookie-p2-b2",
+          "mode": "cover",
+          "box": {
+            "x": 69.9,
+            "y": 9.6,
+            "width": 20.5,
+            "height": 6.5
+          },
+          "text": "Safety shields on!",
+          "maxChars": 21
+        },
+        {
+          "id": "cookie-p2-b3",
+          "mode": "cover",
+          "box": {
+            "x": 7,
+            "y": 54,
+            "width": 34.5,
+            "height": 12.5
+          },
+          "text": "Mix butter and sugar until fluffy. Tiny air pockets help cookies stay soft!",
+          "maxChars": 87
+        }
+      ]
+    },
+    {
+      "id": "p3",
+      "image": {
+        "src": "/stories/cookie-crusader/page-3.webp",
+        "alt": "The cookie dough gets eggs, vanilla, and a careful fold of dry ingredients.",
+        "width": 896,
+        "height": 1200
+      },
+      "bubbles": [
+        {
+          "id": "cookie-p3-b1",
+          "mode": "cover",
+          "box": {
+            "x": 11,
+            "y": 6.3,
+            "width": 29.2,
+            "height": 12.4
+          },
+          "text": "Add eggs and vanilla. They help hold the dough together!",
+          "maxChars": 65
+        },
+        {
+          "id": "cookie-p3-b2",
+          "mode": "cover",
+          "box": {
+            "x": 65.9,
+            "y": 33.3,
+            "width": 29.3,
+            "height": 13.8
+          },
+          "text": "These liquid ingredients help bind the dough!",
+          "maxChars": 52
+        },
+        {
+          "id": "cookie-p3-b3",
+          "mode": "cover",
+          "box": {
+            "x": 10,
+            "y": 54,
+            "width": 33,
+            "height": 13.2
+          },
+          "text": "Fold in the dry ingredients gently, {{name}}—too much mixing makes tough cookies!",
+          "maxChars": 98
+        },
+        {
+          "id": "cookie-p3-b4",
+          "mode": "caption",
+          "box": {
+            "x": 63.5,
+            "y": 88.7,
+            "width": 32.2,
+            "height": 8.5
+          },
+          "text": "Tip: mix until no white flour remains.",
+          "maxChars": 44
+        }
+      ]
+    },
+    {
+      "id": "p4",
+      "image": {
+        "src": "/stories/cookie-crusader/page-4.webp",
+        "alt": "The grown-up spaces cookie dough on a tray, then the heroes share their baked cookies.",
+        "width": 896,
+        "height": 1200
+      },
+      "bubbles": [
+        {
+          "id": "cookie-p4-b1",
+          "mode": "cover",
+          "box": {
+            "x": 10,
+            "y": 6.3,
+            "width": 36,
+            "height": 12.4
+          },
+          "text": "Space dough balls 2 inches apart so each cookie has room to spread!",
+          "maxChars": 78
+        },
+        {
+          "id": "cookie-p4-b2",
+          "mode": "caption",
+          "box": {
+            "x": 63.5,
+            "y": 82.6,
+            "width": 32.2,
+            "height": 14
+          },
+          "text": "With a grown-up: bake 9–11 min, cool 5 min. Enjoy, {{name}}!",
+          "maxChars": 74
+        }
+      ]
+    }
+  ],
+  "quiz": {
+    "questions": [
+      {
+        "id": "cookie-q1",
+        "prompt": "What mission did {{name}} and Cookie Scout take on?",
+        "options": ["Baking chocolate cookies", "Building a treehouse", "Finding a lost letter"],
+        "correctIndex": 0,
+        "skill": "literacy",
+        "explanation": "The heroes teamed up to bake fresh chocolate cookies."
+      },
+      {
+        "id": "cookie-q2",
+        "prompt": "What should {{name}} do before using the hot oven?",
+        "options": [
+          "Ask a grown-up for help",
+          "Touch the oven door",
+          "Turn off the kitchen lights"
+        ],
+        "correctIndex": 0,
+        "skill": "stem",
+        "explanation": "Ovens get very hot, so a grown-up should help with them."
+      },
+      {
+        "id": "cookie-q3",
+        "prompt": "Why did the heroes leave space between the dough balls?",
+        "options": [
+          "Cookies spread as they bake",
+          "The tray needed to look empty",
+          "The dough had to cool first"
+        ],
+        "correctIndex": 0,
+        "skill": "sel",
+        "explanation": "The cookies expand in the oven, so a little space keeps them from running together."
+      }
+    ]
+  }
+}

@@ -1,26 +1,49 @@
-/* The stage is a size container, so the book can size itself to whatever space its screen gives it. */
+/*
+ * The stage is a size container. The label, the book and the controls share one width: as wide as
+ * the spread can be while the whole column (book plus the rows around it) fits the stage, capped so
+ * the reading room keeps some space around the book.
+ * --page-ratio (page width / height) is set inline from the story's art.
+ */
 .stage {
-  --control-size: 72px;
-  --gap: var(--space-3);
+  --rows: 128px;
   --turn-duration: 700ms;
+  --spread-width: min((100cqh - var(--rows)) * 2 * var(--page-ratio), 100cqw - 32px, 960px);
 
   container-type: size;
   display: flex;
-  gap: var(--gap);
+  flex-direction: column;
+  gap: 10px;
   align-items: center;
   justify-content: center;
   width: 100%;
   height: 100%;
-  touch-action: pan-y;
   user-select: none;
 }
 
-/* A square spread: as large as fits beside the two side controls. */
+.label,
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: var(--spread-width);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.eyebrow {
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  color: #c9baf6;
+  text-transform: uppercase;
+}
+
 .book {
   position: relative;
   flex: none;
-  width: min(100cqh - 2 * var(--gap), 100cqw - 2 * var(--control-size) - 4 * var(--gap));
-  aspect-ratio: 1 / 1;
+  width: var(--spread-width);
+  aspect-ratio: calc(2 * var(--page-ratio));
+  touch-action: pan-y;
   perspective: 3000px;
   transition: transform var(--turn-duration) ease-in-out;
 }
@@ -35,25 +58,46 @@
   top: 0;
   width: 50%;
   height: 100%;
+  overflow: hidden;
 }
 
 .left {
   left: 0;
+  border-radius: 7px 0 0 7px;
 }
 
 .right {
   left: 50%;
+  border-radius: 0 13px 13px 0;
 }
 
 .paper {
-  background: var(--color-surface);
-  box-shadow: 0 8px 24px rgb(43 45 66 / 0.18);
+  background: #fffdf7;
+  box-shadow: 0 15px 45px rgb(8 8 18 / 0.47);
+}
+
+.gutter {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  z-index: 1;
+  width: 9px;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    rgb(23 22 34 / 0.16),
+    rgb(255 255 255 / 0.32) 47%,
+    rgb(23 22 34 / 0.15)
+  );
+  transform: translateX(-50%);
 }
 
 .leaf {
   position: absolute;
   top: 0;
   left: 50%;
+  z-index: 2;
   width: 50%;
   height: 100%;
   transform-origin: left center;
@@ -89,6 +133,7 @@
 .face {
   position: absolute;
   inset: 0;
+  overflow: hidden;
   backface-visibility: hidden;
 }
 
@@ -102,11 +147,9 @@
   height: 100%;
 }
 
-.coverImage {
-  display: block;
+.coverArt {
   width: 100%;
   height: 100%;
-  object-fit: cover;
 }
 
 .hidden {
@@ -119,7 +162,7 @@
   display: grid;
   place-items: center;
   margin: 0;
-  font-size: 1.5rem;
+  font-size: 1.25rem;
   color: var(--color-muted);
   /* Only show up if loading is actually slow, so a cached cover never flashes "Loading…". */
   animation: appear-when-slow 0s 300ms both;
@@ -134,39 +177,70 @@
   }
 }
 
-.control {
-  flex: none;
-  width: var(--control-size);
-  height: var(--control-size);
+.previous {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
   padding: 0;
-  font-family: inherit;
-  font-size: 3rem;
-  font-weight: 700;
-  line-height: 1;
-  color: var(--color-surface);
+  color: #f5f0ff;
   cursor: pointer;
-  background: var(--color-secondary);
-  border: none;
+  background: rgb(255 255 255 / 0.04);
+  border: 1px solid rgb(255 255 255 / 0.25);
   border-radius: 50%;
-  box-shadow: 0 4px 12px rgb(43 45 66 / 0.2);
 }
 
-.finish {
-  font-size: 1.125rem;
-  background: var(--color-primary);
+.previous:hover:not(:disabled) {
+  background: rgb(255 255 255 / 0.14);
 }
 
-.status {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
+.previous:disabled {
+  color: #726e80;
+  cursor: default;
+  border-color: rgb(255 255 255 / 0.08);
+}
+
+.dots {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  background: rgb(255 255 255 / 0.26);
+  border-radius: var(--radius-pill);
+  transition:
+    width 180ms ease,
+    background 180ms ease;
+}
+
+.active {
+  width: 19px;
+  background: #f3cf79;
+}
+
+.next {
+  composes: accent from '../buttons.module.css';
+  min-height: 46px;
+  padding: 0 18px;
+  font-size: 14px;
+}
+
+.hint {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--color-night-muted);
 }
 
 @media (prefers-reduced-motion: reduce) {
   .stage {
     --turn-duration: 1ms;
+  }
+
+  .dot {
+    transition: none;
   }
 }

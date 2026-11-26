@@ -31,15 +31,22 @@ describe('ProfileProvider', () => {
 
   it('saves a profile that survives a reload', () => {
     const first = renderProfile();
-    act(() => first.result.current.setProfile({ name: 'Ava', age: 7 }));
-    expect(first.result.current.profile).toEqual({ name: 'Ava', age: 7 });
+    act(() => first.result.current.setProfile({ name: 'Ava', age: 7, avatarId: 'red-panda' }));
+    expect(first.result.current.profile).toEqual({ name: 'Ava', age: 7, avatarId: 'red-panda' });
     first.unmount();
 
-    expect(renderProfile().result.current.profile).toEqual({ name: 'Ava', age: 7 });
+    expect(renderProfile().result.current.profile).toEqual({
+      name: 'Ava',
+      age: 7,
+      avatarId: 'red-panda',
+    });
   });
 
   it('clears the profile from memory and storage', () => {
-    sessionStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify({ name: 'Ava', age: 7 }));
+    sessionStorage.setItem(
+      PROFILE_STORAGE_KEY,
+      JSON.stringify({ name: 'Ava', age: 7, avatarId: 'red-panda' }),
+    );
     const { result } = renderProfile();
     act(() => result.current.clear());
     expect(result.current.profile).toBeNull();
@@ -48,7 +55,7 @@ describe('ProfileProvider', () => {
 
   it.each([
     ['not JSON', '{oops'],
-    ['an invalid profile', JSON.stringify({ name: 'Ava', age: 99 })],
+    ['an invalid profile', JSON.stringify({ name: 'Ava', age: 99, avatarId: 'red-panda' })],
     ['the wrong shape', JSON.stringify(['Ava', 7])],
   ])('ignores a stored value that is %s', (_, raw) => {
     sessionStorage.setItem(PROFILE_STORAGE_KEY, raw);
@@ -72,9 +79,12 @@ describe('useRequiredProfile', () => {
   });
 
   it('returns the stored profile', () => {
-    sessionStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify({ name: 'Ava', age: 7 }));
+    sessionStorage.setItem(
+      PROFILE_STORAGE_KEY,
+      JSON.stringify({ name: 'Ava', age: 7, avatarId: 'red-panda' }),
+    );
     const { result } = renderHook(() => useRequiredProfile(), { wrapper: ProfileProvider });
-    expect(result.current).toEqual({ name: 'Ava', age: 7 });
+    expect(result.current).toEqual({ name: 'Ava', age: 7, avatarId: 'red-panda' });
   });
 
   it('fails clearly without a profile', () => {

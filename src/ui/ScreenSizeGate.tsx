@@ -15,7 +15,7 @@ function currentIssue(): ScreenSizeIssue | null {
 const MESSAGES: Record<ScreenSizeIssue, { icon: string; title: string; detail: string }> = {
   'too-small': {
     icon: '💻',
-    title: 'StoryBook works best on a tablet or computer',
+    title: 'WonderTrail works best on a tablet or computer',
     detail: 'Please open this link on a bigger screen.',
   },
   portrait: {

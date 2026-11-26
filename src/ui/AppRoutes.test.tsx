@@ -18,14 +18,15 @@ function renderRoutesAt(path: string, profile?: ChildProfile) {
   );
 }
 
-const welcomeHeading = () => screen.queryByRole('heading', { level: 1, name: 'StoryBook' });
+const welcomeHeading = () =>
+  screen.queryByRole('heading', { level: 1, name: 'Your next adventure starts with your name.' });
 
 describe('AppRoutes', () => {
   afterEach(() => {
     sessionStorage.clear();
   });
 
-  it.each(['/shelf', '/read/placeholder-young', '/quiz/x', '/results/x'])(
+  it.each(['/shelf', '/read/cookie-crusader', '/quiz/x', '/results/x'])(
     'redirects %s to the welcome screen without a profile',
     (path) => {
       renderRoutesAt(path);
@@ -34,12 +35,14 @@ describe('AppRoutes', () => {
   );
 
   it('shows the bookshelf with a profile', () => {
-    renderRoutesAt('/shelf', { name: 'Ava', age: 7 });
-    expect(screen.getByRole('heading', { name: 'Hi Ava!' })).toBeInTheDocument();
+    renderRoutesAt('/shelf', { name: 'Ava', age: 7, avatarId: 'red-panda' });
+    expect(
+      screen.getByRole('heading', { level: 1, name: 'Pick your adventure, Ava.' }),
+    ).toBeInTheDocument();
   });
 
   it('sends an unknown route to the welcome screen', () => {
-    renderRoutesAt('/nowhere', { name: 'Ava', age: 7 });
+    renderRoutesAt('/nowhere', { name: 'Ava', age: 7, avatarId: 'red-panda' });
     expect(welcomeHeading()).toBeInTheDocument();
   });
 });

@@ -32,9 +32,9 @@ describe('useFitText', () => {
   });
 
   it('shrinks until the text fits', () => {
-    fakeLayout(10);
+    fakeLayout(20);
     render(<Fitted text="A longer line" />);
-    expect(screen.getByText('A longer line').style.fontSize).toBe('4cqw');
+    expect(screen.getByText('A longer line').style.fontSize).toBe('2cqw');
   });
 
   it('stops at the floor when the text never fits', () => {
@@ -56,11 +56,11 @@ describe('useFitText', () => {
   });
 
   it('fits again when the text changes', () => {
-    fakeLayout(10);
+    fakeLayout(20);
     const { rerender } = render(<Fitted text="Hi" />);
     const element = screen.getByText('Hi');
     element.style.fontSize = '1cqw';
     rerender(<Fitted text="Hello" />);
-    expect(element.style.fontSize).toBe('4cqw');
+    expect(element.style.fontSize).toBe('2cqw');
   });
 });

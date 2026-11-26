@@ -2,18 +2,18 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { stories } from '../../content';
 import { WORST_CASE_NAME } from '../../domain/personalize';
-import { PanelPlayground } from './PanelPlayground';
+import { PagePlayground } from './PagePlayground';
 
-const panelCount = stories.reduce((count, story) => count + story.pages.length * 2, 0);
+const pageCount = stories.reduce((count, story) => count + story.pages.length, 0);
 
-describe('PanelPlayground', () => {
-  it('renders every panel of every story', () => {
-    render(<PanelPlayground />);
-    expect(screen.getAllByRole('figure')).toHaveLength(panelCount);
+describe('PagePlayground', () => {
+  it('renders every page of every story', () => {
+    render(<PagePlayground />);
+    expect(screen.getAllByRole('figure')).toHaveLength(pageCount);
   });
 
   it('personalizes with the worst-case name, then the typed name', () => {
-    render(<PanelPlayground />);
+    render(<PagePlayground />);
     expect(screen.getAllByText(new RegExp(WORST_CASE_NAME)).length).toBeGreaterThan(0);
 
     fireEvent.change(screen.getByLabelText('Name'), { target: { value: 'Ava' } });

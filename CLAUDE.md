@@ -2,7 +2,7 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-# StoryBook MVP: instructions for Claude Code
+# WonderTrail MVP: instructions for Claude Code
 
 ## What this project is
 A static React web app for an investor demo. A child enters a name and age, picks one of two
@@ -34,7 +34,7 @@ premade comic-style storybooks, reads it with their name in the speech bubbles, 
 | `npx vitest run <file>` | One test file; add `-t "<test name>"` for a single test |
 | `npm run format` | Prettier write |
 | `npm run assets -- <story-id>` | Convert `art/<story-id>/*.png` to WebP in `public/stories/<story-id>/` |
-| `npm run placeholders` | Generate grey placeholder art for placeholder stories |
+| `npm run placeholders` | Generate grey placeholder art for `src/content/placeholder-*.json` stories |
 
 Only some of these exist until their prompt has run. Never call a script that does not exist yet.
 
@@ -42,7 +42,7 @@ Only some of these exist until their prompt has run. Never call a script that do
 - `src/domain/` is pure TypeScript. No React and no browser APIs (`window`, `sessionStorage`, DOM).
 - Types are inferred from the zod schema in `src/domain/story.ts` (`z.infer`). Never hand-write duplicate types.
 - Only `personalize()` touches `{{name}}`. Components always receive final, personalized text.
-- Bubble positions are percentages (0–100) of the panel. Use them directly as CSS `%`. Never convert to pixels in JS.
+- Bubble positions are percentages (0–100) of the page image. Use them directly as CSS `%`. Never convert to pixels in JS.
 - Each module's files and public contract are listed in DESIGN.md "Modules and contracts". If a contract
   must change, update DESIGN.md in the same PR and call it out in the PR description.
 - Keep it MVP-simple: no global state library, no plugin systems, no abstractions for features that are out of scope.
@@ -54,7 +54,7 @@ Only some of these exist until their prompt has run. Never call a script that do
   screen → components.
 - State: the profile is a React context backed by `sessionStorage` key `storybook.profile`. The quiz passes its
   `QuizResult` to results via router state. Nothing else is persisted.
-- URL flags: `?debug=1` outlines bubble boxes and uses `WORST_CASE_NAME`. `?playground=panels|book` renders M8/M9
+- URL flags: `?debug=1` outlines bubble boxes and uses `WORST_CASE_NAME`. `?playground=pages|book` renders M8/M9
   outside the app flow, in dev builds only; it must never ship in production.
 - The page flip is our own CSS 3D turn (prompt 04 decision); `react-pageflip` is not used. React is on 18.3.
 

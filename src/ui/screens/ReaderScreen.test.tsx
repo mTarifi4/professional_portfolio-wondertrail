@@ -14,7 +14,7 @@ const routes = (
     <Route path="/quiz/:storyId" element={<p>Quiz</p>} />
   </Route>
 );
-const profile = { name: 'Ava', age: 7 };
+const profile = { name: 'Ava', age: 7, avatarId: 'red-panda' };
 const story = stories[0]!;
 
 describe('ReaderScreen', () => {
@@ -22,7 +22,7 @@ describe('ReaderScreen', () => {
     renderAt(`/read/${story.id}`, routes, { profile });
     expect(screen.getByRole('heading', { name: story.title })).toBeInTheDocument();
     expect(screen.getByRole('img', { name: story.cover.alt })).toBeInTheDocument();
-    expect(document.title).toBe(`${story.title} · StoryBook`);
+    expect(document.title).toBe(`${story.title} · WonderTrail`);
   });
 
   it('sends an unknown story back to the shelf', () => {
@@ -32,7 +32,7 @@ describe('ReaderScreen', () => {
 
   it('goes back to the shelf', async () => {
     renderAt(`/read/${story.id}`, routes, { profile });
-    await userEvent.click(screen.getByRole('button', { name: '‹ Back to shelf' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Bookshelf' }));
     expect(screen.getByText('Shelf')).toBeInTheDocument();
   });
 

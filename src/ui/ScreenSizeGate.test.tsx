@@ -32,7 +32,7 @@ describe('ScreenSizeGate', () => {
     resizeTo(390, 844);
     renderGate();
     expect(
-      screen.getByRole('heading', { name: 'StoryBook works best on a tablet or computer' }),
+      screen.getByRole('heading', { name: 'WonderTrail works best on a tablet or computer' }),
     ).toBeInTheDocument();
     expect(screen.queryByText('The app')).not.toBeInTheDocument();
   });

@@ -20,36 +20,45 @@ const routes = (
 const [youngerBook, olderBook] = stories;
 
 function highlightedBook() {
-  return screen.getByText('Just right for you').closest('button');
+  return screen.getByText('Just right for you').closest('article');
 }
 
 describe('BookshelfScreen', () => {
   it('greets the child by name and shows every book', () => {
-    renderAt('/shelf', routes, { profile: { name: 'Ava', age: 7 } });
-    expect(screen.getByRole('heading', { name: 'Hi Ava!' })).toBeInTheDocument();
+    renderAt('/shelf', routes, { profile: { name: 'Ava', age: 7, avatarId: 'red-panda' } });
+    expect(
+      screen.getByRole('heading', { level: 1, name: 'Pick your adventure, Ava.' }),
+    ).toBeInTheDocument();
     expect(screen.getAllByRole('listitem')).toHaveLength(2);
-    expect(document.title).toBe('Pick a book · StoryBook');
+    expect(document.title).toBe('Your bookshelf · WonderTrail');
   });
 
   it('highlights the younger book for a 7-year-old', () => {
-    renderAt('/shelf', routes, { profile: { name: 'Ava', age: 7 } });
+    renderAt('/shelf', routes, { profile: { name: 'Ava', age: 7, avatarId: 'red-panda' } });
     expect(screen.getAllByText('Just right for you')).toHaveLength(1);
     expect(highlightedBook()).toHaveTextContent(youngerBook!.title);
   });
 
   it('highlights the older book for a 10-year-old', () => {
-    renderAt('/shelf', routes, { profile: { name: 'Ava', age: 10 } });
+    renderAt('/shelf', routes, { profile: { name: 'Ava', age: 10, avatarId: 'red-panda' } });
     expect(highlightedBook()).toHaveTextContent(olderBook!.title);
   });
 
   it('opens any book, highlighted or not', async () => {
-    renderAt('/shelf', routes, { profile: { name: 'Ava', age: 7 } });
-    await userEvent.click(screen.getByRole('button', { name: new RegExp(olderBook!.title) }));
+    renderAt('/shelf', routes, { profile: { name: 'Ava', age: 7, avatarId: 'red-panda' } });
+    await userEvent.click(screen.getByRole('button', { name: `Open ${olderBook!.title}` }));
     expect(screen.getByTestId('location')).toHaveTextContent(`/read/${olderBook!.id}`);
   });
 
+  it('shows who is reading in the header', () => {
+    renderAt('/shelf', routes, { profile: { name: 'Ava', age: 7, avatarId: 'red-panda' } });
+    expect(screen.getByRole('button', { name: 'Not you? Start over' })).toHaveTextContent(
+      'Ava, age 7',
+    );
+  });
+
   it('starts over by clearing the profile', async () => {
-    renderAt('/shelf', routes, { profile: { name: 'Ava', age: 7 } });
+    renderAt('/shelf', routes, { profile: { name: 'Ava', age: 7, avatarId: 'red-panda' } });
     await userEvent.click(screen.getByRole('button', { name: 'Not you? Start over' }));
     expect(screen.getByText('Welcome')).toBeInTheDocument();
     expect(sessionStorage.getItem(PROFILE_STORAGE_KEY)).toBeNull();

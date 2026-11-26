@@ -2,6 +2,25 @@
   position: absolute;
 }
 
+/* Dialogue printed in the art: a white patch hides it. */
+.cover {
+  padding: 1.1%;
+  background: #ffffff;
+  border-radius: 9%;
+}
+
+.caption {
+  padding: 2%;
+  background: var(--color-caption);
+  border-radius: 4px;
+  box-shadow: 0 1px 2px rgb(25 21 31 / 0.21);
+}
+
+.caption .text {
+  justify-content: flex-start;
+  text-align: left;
+}
+
 .text {
   display: flex;
   align-items: center;
@@ -10,9 +29,9 @@
   height: 100%;
   margin: 0;
   overflow: hidden;
-  font-family: var(--font-family);
+  font-family: var(--font-comic);
   font-weight: 700;
-  line-height: 1.15;
+  line-height: 1.05;
   text-align: center;
   color: var(--color-text);
   overflow-wrap: anywhere;

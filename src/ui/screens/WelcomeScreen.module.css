@@ -1,128 +1,295 @@
 .screen {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
   min-height: 100svh;
-  padding: var(--space-5);
+  overflow: hidden;
+}
+
+.grid {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr) 414px;
+  gap: 8.5%;
+  align-items: center;
+  width: min(1090px, calc(100% - 72px));
+  margin: 0 auto;
+  padding: 40px 0 50px;
+}
+
+.copy {
+  max-width: 570px;
+}
+
+.eyebrow {
+  composes: eyebrow from '../screen.module.css';
+  margin: 0 0 22px;
+  color: #6a59aa;
 }
 
 .title {
+  composes: display from '../screen.module.css';
   margin: 0;
-  font-size: 4rem;
-  line-height: 1;
-  color: var(--color-primary);
-  text-shadow: 3px 3px 0 var(--color-highlight);
 }
 
-.tagline {
-  margin: var(--space-2) 0 var(--space-5);
-  font-size: 1.5rem;
+.lead {
+  composes: lead from '../screen.module.css';
+  max-width: 410px;
+  margin: 21px 0 0;
+}
+
+/* A hand-drawn feeling little book, purely decorative. */
+.doodle {
+  position: relative;
+  width: 340px;
+  height: 170px;
+  margin: 20px 0 0 26px;
+}
+
+.doodleStar {
+  position: absolute;
+  top: 25px;
+  left: 40px;
+  color: var(--color-coral);
+  transform: rotate(-12deg);
+}
+
+.miniBook {
+  position: absolute;
+  top: 18px;
+  left: 77px;
+  display: flex;
+  align-items: flex-end;
+  width: 110px;
+  height: 142px;
+  padding: 0 0 11px 14px;
+  font-family: var(--font-comic);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.03;
+  letter-spacing: 0.03em;
+  color: #fffdf4;
+  background:
+    radial-gradient(circle at 80% 18%, #f2d377 0 11px, transparent 12px),
+    linear-gradient(-17deg, transparent 44%, #728d7a 44% 56%, transparent 56%), #a4b6a6;
+  border: 3px solid #453e61;
+  border-radius: 8px 13px 13px 8px;
+  box-shadow:
+    8px 8px 0 #d5c7a4,
+    0 12px 24px rgb(93 76 52 / 0.17);
+  transform: rotate(-9deg);
+}
+
+.doodleCaption {
+  position: absolute;
+  top: 100px;
+  left: 225px;
+  font-family: var(--font-comic);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #85808d;
+  transform: rotate(4deg);
 }
 
 .card {
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
-  align-items: center;
-  width: min(100%, 560px);
-  padding: var(--space-5);
-  background: var(--color-surface);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
+  padding: 28px 31px 26px;
+  background: rgb(255 254 250 / 0.88);
+  border: 1px solid #e8e1d7;
+  border-radius: 25px;
+  box-shadow: 0 18px 55px rgb(75 59 37 / 0.08);
 }
 
-.field {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-  align-items: center;
-  width: 100%;
-  min-width: 0;
-  padding: 0;
+.step {
   margin: 0;
-  border: none;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.13em;
+  color: #898493;
+  text-transform: uppercase;
+}
+
+.cardTitle {
+  margin: 24px 0 4px;
+  font-size: 27px;
+  font-weight: 900;
+  letter-spacing: -1px;
+}
+
+.intro {
+  margin: 0 0 26px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #807d8a;
 }
 
 .label {
+  display: block;
   padding: 0;
-  font-size: 1.5rem;
-  font-weight: 700;
+  margin-bottom: 8px;
+  font-size: 13px;
+  font-weight: 900;
+  color: #413d52;
 }
 
-/* A legend ignores the fieldset's flex alignment, so centre it explicitly. */
-.legend {
-  composes: label;
-  width: 100%;
-  text-align: center;
-}
-
-.nameInput {
-  width: 100%;
-  min-height: var(--touch-target);
-  padding: var(--space-2) var(--space-3);
-  font-size: 1.75rem;
-  font-weight: 700;
-  text-align: center;
-  border: 3px solid var(--color-muted);
-  border-radius: var(--radius);
-}
-
-.nameInput[aria-invalid='true'] {
-  border-color: var(--color-error);
-}
-
-.ages {
+.avatars {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-2);
-  justify-content: center;
+  gap: 9px;
+  min-width: 0;
+  padding: 0;
+  margin: 0 0 17px;
+  border: 0;
 }
 
-.age {
+.avatars > legend {
+  margin-bottom: 8px;
+}
+
+.avatar {
   position: relative;
-}
-
-/* The radio stays in the page for keyboard and screen readers; the label is what you see. */
-.ageInput {
-  position: absolute;
-  inset: 0;
-  margin: 0;
-  opacity: 0;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  min-width: 170px;
+  min-height: 70px;
+  padding: 7px 30px 7px 7px;
+  font-size: 12px;
+  font-weight: 900;
+  color: #625d6d;
   cursor: pointer;
+  background: #ffffff;
+  border: 1px solid #e3dde8;
+  border-radius: 13px;
 }
 
-.ageLabel {
-  display: grid;
-  place-items: center;
-  width: var(--touch-target);
-  height: var(--touch-target);
-  font-size: 1.5rem;
-  font-weight: 700;
-  color: var(--color-secondary);
-  border: 3px solid var(--color-secondary);
-  border-radius: 50%;
+.avatar:has(:checked) {
+  color: #514486;
+  background: #f5f2fc;
+  border: 2px solid #8272c5;
+  box-shadow: 0 0 0 3px #ece7f8;
 }
 
-.ageInput:checked + .ageLabel {
-  color: var(--color-surface);
-  background: var(--color-secondary);
-}
-
-.ageInput:focus-visible + .ageLabel {
-  outline: 4px solid var(--color-secondary);
+.avatar:has(:focus-visible) {
+  outline: 3px solid #8f80d3;
   outline-offset: 3px;
 }
 
+/* The radio stays in the page for keyboard and screen readers; the card is what you see. */
+.avatarInput {
+  position: absolute;
+  opacity: 0;
+}
+
+.avatarImage {
+  flex: none;
+  width: 53px;
+  height: 53px;
+  object-fit: cover;
+  object-position: center 34%;
+  background: #edf4f7;
+  border: 1px solid #e1d9e8;
+  border-radius: 10px;
+}
+
+.avatarCheck {
+  position: absolute;
+  right: 9px;
+  display: none;
+  color: var(--color-primary);
+}
+
+.avatar:has(:checked) .avatarCheck {
+  display: flex;
+}
+
+.input {
+  width: 100%;
+  height: 53px;
+  padding: 0 15px;
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--color-text);
+  appearance: none;
+  background: #ffffff;
+  border: 1px solid #ded8e5;
+  border-radius: 12px;
+}
+
+.input::placeholder {
+  font-weight: 600;
+  color: #b4afbb;
+}
+
+.input:focus {
+  border-color: #8e7dd0;
+  outline: none;
+  box-shadow: 0 0 0 4px #ebe6fa;
+}
+
+.input[aria-invalid='true'] {
+  border-color: var(--color-error);
+}
+
+.hint,
 .error {
-  margin: 0;
-  font-size: 1.125rem;
+  display: flex;
+  justify-content: space-between;
+  min-height: 20px;
+  margin: 7px 0 16px;
+  font-size: 11px;
   font-weight: 700;
+  color: #8e8997;
+}
+
+.error {
+  font-size: 13px;
+  font-weight: 800;
   color: var(--color-error);
+}
+
+.selectWrap {
+  position: relative;
+  display: block;
+}
+
+.selectWrap select {
+  padding-right: 45px;
+  cursor: pointer;
+}
+
+.selectWrap svg {
+  position: absolute;
+  top: 17px;
+  right: 15px;
+  color: #777184;
+  pointer-events: none;
 }
 
 .start {
   composes: primary from '../buttons.module.css';
-  min-width: 200px;
-  font-size: 1.75rem;
+  width: 100%;
+  margin-top: 23px;
+}
+
+.privacy {
+  margin: 15px 0 0;
+  font-size: 11px;
+  font-weight: 700;
+  color: #8a8692;
+  text-align: center;
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: var(--page-width);
+  min-height: 55px;
+  margin: 0 auto;
+  font-size: 11px;
+  font-weight: 800;
+  color: #8c8791;
+  border-top: 1px solid #e7e0d5;
 }

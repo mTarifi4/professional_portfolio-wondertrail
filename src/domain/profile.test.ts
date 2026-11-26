@@ -47,7 +47,7 @@ describe('validateAge', () => {
   });
 
   it.each([5, 13])('rejects %s as out of range', (age) => {
-    expect(validateAge(age)).toEqual({ ok: false, error: 'StoryBook is for ages 6 to 12' });
+    expect(validateAge(age)).toEqual({ ok: false, error: 'WonderTrail is for ages 6 to 12' });
   });
 
   it.each([undefined, null, '', 'seven', 7.5, Number.NaN, '7.5'])(
@@ -60,15 +60,18 @@ describe('validateAge', () => {
 
 describe('ChildProfileSchema', () => {
   it('accepts a profile the validators would produce', () => {
-    expect(ChildProfileSchema.safeParse({ name: 'Mary-Jane', age: 7 }).success).toBe(true);
+    expect(
+      ChildProfileSchema.safeParse({ name: 'Mary-Jane', age: 7, avatarId: 'red-panda' }).success,
+    ).toBe(true);
   });
 
   it.each([
-    { name: 'sam', age: 7 },
-    { name: 'Sam2', age: 7 },
-    { name: 'Sam', age: 4 },
-    { name: 'Sam', age: '7' },
-    { name: 'Sam' },
+    { name: 'sam', age: 7, avatarId: 'red-panda' },
+    { name: 'Sam2', age: 7, avatarId: 'red-panda' },
+    { name: 'Sam', age: 4, avatarId: 'red-panda' },
+    { name: 'Sam', age: '7', avatarId: 'red-panda' },
+    { name: 'Sam', age: 7, avatarId: '' },
+    { name: 'Sam', age: 7 },
   ])('rejects %j', (profile) => {
     expect(ChildProfileSchema.safeParse(profile).success).toBe(false);
   });

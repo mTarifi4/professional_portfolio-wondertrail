@@ -1,14 +1,32 @@
 :root {
-  --color-bg: #fffaf0;
-  --color-surface: #ffffff;
-  --color-text: #2b2d42;
-  --color-muted: #6c757d;
-  --color-primary: #ff6b35;
-  --color-primary-dark: #c2410c;
-  --color-secondary: #3a86ff;
-  --color-success: #2a9d8f;
-  --color-error: #d62828;
-  --color-highlight: #ffd166;
+  /* Paper and ink */
+  --color-bg: #f7f3eb;
+  --color-bg-deep: #eee8dc;
+  --color-surface: #fffefa;
+  --color-text: #26233b;
+  --color-muted: #706f7e;
+  --color-line: #e5dfd5;
+
+  /* Brand */
+  --color-primary: #6d5cbe;
+  --color-primary-dark: #55449f;
+  --color-primary-shadow: #4e418d;
+  --color-primary-pale: #e9e4f7;
+  --color-accent: #f3cd78;
+  --color-accent-shadow: #c39743;
+  --color-coral: #e37f70;
+
+  /* Feedback */
+  --color-success: #2f7d57;
+  --color-success-pale: #eef8f0;
+  --color-error: #b9384b;
+  --color-error-pale: #fcefef;
+
+  /* Comic art */
+  --color-caption: #fff2c6;
+  --color-night: #26233a;
+  --color-night-text: #f8f5ef;
+  --color-night-muted: #a39cad;
 
   --space-1: 4px;
   --space-2: 8px;
@@ -17,11 +35,14 @@
   --space-5: 32px;
   --space-6: 48px;
 
-  --radius: 12px;
+  --radius: 20px;
+  --radius-small: 14px;
   --radius-pill: 999px;
-  --shadow: 0 4px 12px rgb(43 45 66 / 0.15);
-  --touch-target: 56px;
-  --font-family: 'Comic Neue', 'Comic Sans MS', cursive;
+  --shadow: 0 10px 30px rgb(38 35 59 / 0.08);
+  --touch-target: 52px;
+  --page-width: min(1160px, calc(100% - 72px));
+  --font-family: 'Nunito', 'Trebuchet MS', sans-serif;
+  --font-comic: 'Comic Neue', 'Comic Sans MS', cursive;
 
   color-scheme: light;
   font-family: var(--font-family);
@@ -36,8 +57,10 @@
 }
 
 body {
-  margin: 0;
   min-height: 100svh;
+  margin: 0;
+  background:
+    radial-gradient(ellipse at 10% 0%, rgb(235 224 199 / 0.52), transparent 36rem), var(--color-bg);
 }
 
 button,
@@ -47,6 +70,6 @@ select {
 }
 
 :focus-visible {
-  outline: 4px solid var(--color-secondary);
+  outline: 3px solid #8f80d3;
   outline-offset: 3px;
 }

@@ -1,67 +1,57 @@
 import type { Story } from '../story';
 
-function panelImage(page: string, position: 'top' | 'bottom') {
+function pageImage(page: string) {
   return {
-    src: `/stories/test-story/${page}-${position}.webp`,
-    alt: `Test panel ${page} ${position}`,
-    width: 1024,
-    height: 1024,
+    src: `/stories/test-story/${page}.webp`,
+    alt: `Test page ${page}`,
+    width: 900,
+    height: 1200,
   };
 }
 
 export const validStory: Story = {
   id: 'test-story',
   title: 'The Test Story',
+  description: 'A short story used by the tests.',
   ageRange: { min: 6, max: 8 },
   skills: ['vocabulary', 'stem'],
   cover: {
     src: '/stories/test-story/cover.webp',
     alt: 'A test cover',
-    width: 1024,
-    height: 2048,
+    width: 900,
+    height: 1200,
   },
   pages: [
     {
       id: 'p1',
-      panels: [
+      image: pageImage('page-1'),
+      bubbles: [
         {
-          image: panelImage('p1', 'top'),
-          bubbles: [
-            {
-              id: 'p1-top-1',
-              box: { x: 10, y: 10, width: 40, height: 20 },
-              text: "Hi, I'm {{name}}!",
-              maxChars: 40,
-            },
-          ],
+          id: 'p1-b1',
+          mode: 'inside',
+          box: { x: 10, y: 10, width: 40, height: 20 },
+          text: "Hi, I'm {{name}}!",
+          maxChars: 40,
         },
-        { image: panelImage('p1', 'bottom'), bubbles: [] },
       ],
     },
     {
       id: 'p2',
-      panels: [
+      image: pageImage('page-2'),
+      bubbles: [
         {
-          image: panelImage('p2', 'top'),
-          bubbles: [
-            {
-              id: 'p2-top-1',
-              box: { x: 50, y: 60, width: 50, height: 40 },
-              text: '{{name}}, look! {{name}} found a seed.',
-              maxChars: 60,
-            },
-          ],
+          id: 'p2-b1',
+          mode: 'cover',
+          box: { x: 50, y: 60, width: 50, height: 40 },
+          text: '{{name}}, look! {{name}} found a seed.',
+          maxChars: 60,
         },
         {
-          image: panelImage('p2', 'bottom'),
-          bubbles: [
-            {
-              id: 'p2-bottom-1',
-              box: { x: 0, y: 0, width: 30, height: 15 },
-              text: 'Wow!',
-              maxChars: 10,
-            },
-          ],
+          id: 'p2-b2',
+          mode: 'caption',
+          box: { x: 0, y: 0, width: 30, height: 15 },
+          text: 'Wow!',
+          maxChars: 10,
         },
       ],
     },

@@ -1,19 +1,14 @@
 import { useMemo } from 'react';
 import { getStory } from '../../content';
-import { WORST_CASE_NAME, personalize } from '../../domain/personalize';
+import { personalize } from '../../domain/personalize';
 import type { Story } from '../../domain/story';
-import { useRequiredProfile } from '../profile/useProfile';
-import { useDebug } from './useDebug';
+import { useReaderName } from './useReaderName';
 
-/**
- * The story with the child's name filled in, or `undefined` for an unknown id. Debug mode uses the
- * worst-case name instead, to check text fit by eye.
- */
+/** The story with the reader's name filled in, or `undefined` for an unknown id. */
 export function usePersonalizedStory(storyId: string | undefined): Story | undefined {
-  const { name } = useRequiredProfile();
-  const debug = useDebug();
+  const name = useReaderName();
   return useMemo(() => {
     const story = storyId === undefined ? undefined : getStory(storyId);
-    return story && personalize(story, { name: debug ? WORST_CASE_NAME : name });
-  }, [storyId, name, debug]);
+    return story && personalize(story, { name });
+  }, [storyId, name]);
 }

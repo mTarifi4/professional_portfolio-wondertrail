@@ -5,6 +5,7 @@ import { BubbleText } from './BubbleText';
 
 const bubble: SpeechBubble = {
   id: 'p1-top-1',
+  mode: 'inside',
   box: { x: 12.5, y: 8, width: 40, height: 22 },
   text: 'Hello, Ava!',
   maxChars: 30,
@@ -36,5 +37,15 @@ describe('BubbleText', () => {
     render(<BubbleText bubble={bubble} debug />);
     expect(screen.getByTestId('bubble-p1-top-1').className).toMatch(/debug/);
     expect(screen.getByText('p1-top-1')).toBeInTheDocument();
+  });
+
+  it.each(['cover', 'caption'] as const)('styles a %s bubble', (mode) => {
+    render(<BubbleText bubble={{ ...bubble, mode }} />);
+    expect(screen.getByTestId('bubble-p1-top-1').className).toMatch(new RegExp(mode));
+  });
+
+  it('adds no backing to an inside bubble, whose shape is in the art', () => {
+    render(<BubbleText bubble={bubble} />);
+    expect(screen.getByTestId('bubble-p1-top-1').className).not.toMatch(/cover|caption/);
   });
 });

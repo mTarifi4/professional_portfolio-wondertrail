@@ -1,5 +1,5 @@
 import type { Page } from '../../domain/story';
-import { PanelView } from './PanelView';
+import { BubbleText } from './BubbleText';
 import styles from './PageView.module.css';
 
 interface PageViewProps {
@@ -8,16 +8,25 @@ interface PageViewProps {
   debug?: boolean;
 }
 
-/** One book page: the top and bottom panels stacked with no gap (gutters are in the art). */
+/** One comic page: the full-page art with each bubble's text positioned on top. */
 export function PageView({ page, debug = false }: PageViewProps) {
   if (!page) {
-    return <div className={styles.page} data-testid="blank-page" />;
+    return <div className={styles.blank} data-testid="blank-page" />;
   }
-  const [top, bottom] = page.panels;
+  const { image, bubbles } = page;
   return (
-    <div className={styles.page}>
-      <PanelView panel={top} debug={debug} />
-      <PanelView panel={bottom} debug={debug} />
+    <div className={styles.page} style={{ aspectRatio: `${image.width} / ${image.height}` }}>
+      <img
+        className={styles.image}
+        src={image.src}
+        alt={image.alt}
+        width={image.width}
+        height={image.height}
+        draggable={false}
+      />
+      {bubbles.map((bubble) => (
+        <BubbleText key={bubble.id} bubble={bubble} debug={debug} />
+      ))}
     </div>
   );
 }
