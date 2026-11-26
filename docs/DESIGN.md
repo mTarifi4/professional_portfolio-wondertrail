@@ -152,13 +152,13 @@ Once M1 and a placeholder story are merged, every other piece can be built again
 | --- | --- | --- | --- | --- |
 | M1 | Story schema | `src/domain/story.ts` | `StorySchema` (zod) + inferred `Story`, `Page`, `Panel`, `SpeechBubble`, `ImageAsset`, `Quiz`, `QuizQuestion`, `Skill` | — |
 | M2 | Personalization | `src/domain/personalize.ts` | `personalize(story, child): Story`, pure, replaces `{{name}}` in bubbles, prompts, options, explanations. Exports `NAME_TOKEN`, `WORST_CASE_NAME` | M1 |
-| M3 | Profile | `src/domain/profile.ts`, `src/ui/profile/ProfileProvider.tsx` | `ChildProfileSchema`; `validateName(raw)` and `validateAge(raw)` return `{ ok: true, value } \| { ok: false, error }`; `useProfile() → { profile, setProfile, clear }` backed by `sessionStorage` | — |
+| M3 | Profile | `src/domain/profile.ts`, `src/ui/profile/ProfileProvider.tsx`, `useProfile.ts` | `ChildProfileSchema`; `validateName(raw)` and `validateAge(raw)` return `{ ok: true, value } \| { ok: false, error }`; `useProfile() → { profile, setProfile, clear }` backed by `sessionStorage`; `useRequiredProfile() → ChildProfile` for screens behind `RequireProfile` | — |
 | M4 | Content loader | `src/content/index.ts` | `stories: Story[]` (sorted by `ageRange.min`), `getStory(id): Story \| undefined`; parses each JSON with `StorySchema` | M1 |
-| M5 | App shell | `src/ui/App.tsx`, `RequireProfile.tsx`, `ScreenSizeGate.tsx` | Routes from section 3; redirect to `/` without profile; phone / portrait message | M3 |
+| M5 | App shell | `src/ui/App.tsx`, `AppRoutes.tsx`, `RequireProfile.tsx`, `ScreenSizeGate.tsx` | Routes from section 3; redirect to `/` without profile; phone / portrait message | M3 |
 | M6 | Welcome screen | `src/ui/screens/WelcomeScreen.tsx` | Form → `setProfile` → navigate `/shelf` | M3, M5 |
 | M7 | Bookshelf | `src/ui/screens/BookshelfScreen.tsx`, `BookCover.tsx` | Lists `stories`; highlights the `ageRange` match; links to `/read/:id` | M3, M4 |
 | M8 | Panel renderer | `PanelView.tsx`, `BubbleText.tsx`, `useFitText.ts` | `<PanelView panel={Panel} debug?={boolean} />`: image + positioned, auto-fitting text | M1 |
-| M9 | Book reader | `src/ui/screens/ReaderScreen.tsx`, `Book.tsx`, `PageView.tsx`, `usePreloadImages.ts` | `<Book story={Story} onFinish={() => void} />`: cover, spreads, page flip, preload | M2, M4, M8 |
+| M9 | Book reader | `src/ui/screens/ReaderScreen.tsx`, `Book.tsx`, `PageView.tsx`, `usePreloadImages.ts`, `usePersonalizedStory.ts` | `<Book story={Story} onFinish={() => void} />`: cover, spreads, page flip, preload. `usePersonalizedStory(id)` is shared with the quiz | M2, M4, M8 |
 | M10 | Quiz and results | `QuizScreen.tsx`, `QuestionCard.tsx`, `ResultsScreen.tsx` | Quiz emits `QuizResult { answers: number[]; score: number; total: number }` via router state to results | M2, M4 |
 | M11 | Debug mode | `src/ui/hooks/useDebug.ts` | `useDebug(): boolean` from `?debug=1`; M8 outlines boxes; screens personalize with `WORST_CASE_NAME` | M2, M8 |
 | M12 | Content tests | `tests/content.test.ts` | Fails the build on any rule in section 8 | M1, M2, M4 |

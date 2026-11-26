@@ -3,8 +3,8 @@ import { describe, expect, it } from 'vitest';
 import { App } from './App';
 
 describe('App', () => {
-  it('renders the placeholder heading', () => {
+  it('starts on the welcome screen', () => {
     render(<App />);
-    expect(screen.getByRole('heading', { level: 1, name: 'StoryBook MVP' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: 'StoryBook' })).toBeInTheDocument();
   });
 });

@@ -22,6 +22,13 @@ export default defineConfig([
     },
   },
   {
+    // Test code is never hot-reloaded, so the fast-refresh export rule does not apply.
+    files: ['tests/**/*.{ts,tsx}', '**/*.test.{ts,tsx}'],
+    rules: {
+      'react-refresh/only-export-components': 'off',
+    },
+  },
+  {
     files: ['scripts/**/*.ts', 'vite.config.ts'],
     languageOptions: {
       globals: globals.node,

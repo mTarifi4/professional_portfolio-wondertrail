@@ -1,0 +1,128 @@
+.screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100svh;
+  padding: var(--space-5);
+}
+
+.title {
+  margin: 0;
+  font-size: 4rem;
+  line-height: 1;
+  color: var(--color-primary);
+  text-shadow: 3px 3px 0 var(--color-highlight);
+}
+
+.tagline {
+  margin: var(--space-2) 0 var(--space-5);
+  font-size: 1.5rem;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  align-items: center;
+  width: min(100%, 560px);
+  padding: var(--space-5);
+  background: var(--color-surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  border: none;
+}
+
+.label {
+  padding: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+/* A legend ignores the fieldset's flex alignment, so centre it explicitly. */
+.legend {
+  composes: label;
+  width: 100%;
+  text-align: center;
+}
+
+.nameInput {
+  width: 100%;
+  min-height: var(--touch-target);
+  padding: var(--space-2) var(--space-3);
+  font-size: 1.75rem;
+  font-weight: 700;
+  text-align: center;
+  border: 3px solid var(--color-muted);
+  border-radius: var(--radius);
+}
+
+.nameInput[aria-invalid='true'] {
+  border-color: var(--color-error);
+}
+
+.ages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  justify-content: center;
+}
+
+.age {
+  position: relative;
+}
+
+/* The radio stays in the page for keyboard and screen readers; the label is what you see. */
+.ageInput {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.ageLabel {
+  display: grid;
+  place-items: center;
+  width: var(--touch-target);
+  height: var(--touch-target);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-secondary);
+  border: 3px solid var(--color-secondary);
+  border-radius: 50%;
+}
+
+.ageInput:checked + .ageLabel {
+  color: var(--color-surface);
+  background: var(--color-secondary);
+}
+
+.ageInput:focus-visible + .ageLabel {
+  outline: 4px solid var(--color-secondary);
+  outline-offset: 3px;
+}
+
+.error {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--color-error);
+}
+
+.start {
+  composes: primary from '../buttons.module.css';
+  min-width: 200px;
+  font-size: 1.75rem;
+}
