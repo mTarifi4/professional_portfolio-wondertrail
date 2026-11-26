@@ -293,3 +293,27 @@
   color: #8c8791;
   border-top: 1px solid #e7e0d5;
 }
+
+/* One column on narrow screens: the invitation above the form, without the decoration. */
+@media (max-width: 860px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-5);
+    width: var(--page-width);
+    padding: var(--space-4) 0 var(--space-5);
+  }
+
+  .doodle {
+    display: none;
+  }
+
+  .card {
+    padding: 22px;
+  }
+
+  .footer {
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-3);
+    padding: var(--space-2) 0;
+  }
+}

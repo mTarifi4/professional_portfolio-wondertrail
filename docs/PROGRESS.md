@@ -52,3 +52,4 @@ Open items from the prompt 08 audit and the build, in priority order.
 | 2026-11-19 | `@fontsource/nunito` added | Owner-approved; matches Studio, self-hosted (no Google Fonts call) |
 | 2026-11-19 | Profile gains `avatarId`; welcome has a hero picker | Owner-approved; matches Studio. Old saved profiles without it are ignored |
 | 2026-11-19 | Bubble font 4cqw → 1.75cqw floor | Full-page art makes bubbles smaller relative to the page; the longest Quantum Maze line needs the lower floor with a 12-letter name |
+| 2026-11-19 | Small-screen and portrait message is a 4-second warning over the app, not a block; narrow layouts stack | Owner's request: the app should open after the warning (e.g. in a narrow preview pane) |

@@ -1,12 +1,31 @@
-.gate {
+/* Covers the app while it shows, then fades out just before it is removed after --notice-ms. */
+.notice {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
   align-items: center;
   justify-content: center;
-  min-height: 100svh;
   padding: var(--space-5);
   text-align: center;
+  background: rgb(247 243 235 / 0.97);
+  animation:
+    notice-in 200ms ease-out,
+    notice-out 400ms ease-in calc(var(--notice-ms) - 400ms) forwards;
+}
+
+@keyframes notice-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes notice-out {
+  to {
+    opacity: 0;
+  }
 }
 
 .icon {
@@ -18,10 +37,23 @@
   max-width: 20ch;
   margin: 0;
   font-size: 2rem;
+  line-height: 1.15;
   color: var(--color-primary);
 }
 
 .detail {
+  max-width: 28ch;
   margin: 0;
   font-size: 1.25rem;
+}
+
+.continue {
+  composes: primary from './buttons.module.css';
+  margin-top: var(--space-3);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .notice {
+    animation: none;
+  }
 }

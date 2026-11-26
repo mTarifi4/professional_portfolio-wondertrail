@@ -84,3 +84,15 @@
 .footer svg {
   color: #b88937;
 }
+
+@media (max-width: 760px) {
+  .heading {
+    width: var(--page-width);
+    margin: var(--space-5) auto var(--space-4);
+  }
+
+  .shelf {
+    grid-template-columns: minmax(0, 1fr);
+    width: var(--page-width);
+  }
+}

@@ -73,3 +73,10 @@ select {
   outline: 3px solid #8f80d3;
   outline-offset: 3px;
 }
+
+/* Narrow windows (phones, small preview panes) use tighter page margins. */
+@media (max-width: 600px) {
+  :root {
+    --page-width: calc(100% - 32px);
+  }
+}
